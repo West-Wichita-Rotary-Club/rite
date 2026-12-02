@@ -119,6 +119,18 @@ builder.Services.AddOpenApi(options =>
 
 var app = builder.Build();
 
+// Outside Development, plain-HTTP requests are redirected to HTTPS by the app
+// itself rather than relying on IIS configuration: an IIS port-80 binding alone
+// serves the site over HTTP, which would send login credentials and the
+// rite.auth cookie unencrypted. Under IIS the HTTPS port is supplied by the
+// ASP.NET Core Module from the site's 443 binding. Development stays plain HTTP
+// so `dotnet run` and the Vite dev proxy keep working without a dev certificate.
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHsts();
+    app.UseHttpsRedirection();
+}
+
 // src/Rite.Web's production build is copied into wwwroot/ at deploy time (ps-008)
 // and served from this same process/origin, so the SPA's API calls are same-origin
 // — no CORS policy is needed. UseStaticFiles/MapFallbackToFile also give the SPA's
