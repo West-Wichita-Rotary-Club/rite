@@ -20,8 +20,9 @@ paths or IIS settings from scratch.
 
 Run the **"Build Rite.Api deployment package"** GitHub Actions workflow
 (`.github/workflows/publish-rite-api-package.yml`) via `workflow_dispatch`, then download the
-`rite-api-deployment-package` artifact from that run — a zip containing the published API plus the
-built SPA under `wwwroot\`.
+`rite-api-deployment-package` artifact from that run. The downloaded `rite-api-deployment-package.zip`
+is the package itself: the published API files at its top level, plus the built SPA under
+`wwwroot\`.
 
 Locally instead: `./scripts/publish-rite-api.ps1` from the repo root produces the same zip at
 `src/Rite.Api/bin/Release/net10.0/win-x64/rite-api-publish.zip`.
@@ -42,7 +43,10 @@ Locally instead: `./scripts/publish-rite-api.ps1` from the repo root produces th
 ## First-time install
 
 1. Create the IIS site: physical path `C:\websites\rite\`, binding(s) for `rite.makeboldspark.com`
-   on 443 (with the TLS cert) and a redirect binding on 80.
+   on 443 (with the TLS cert) and an `http` binding on 80. No IIS redirect rule is needed:
+   outside Development the app itself answers any plain-HTTP request with a redirect to HTTPS
+   and sends an HSTS header (`src/Rite.Api/Program.cs`), so the site and its login are never
+   served unencrypted. The 443 binding must exist for that redirect to know its target port.
 2. Create its Application Pool: **.NET CLR version: No Managed Code** (ASP.NET Core Module handles
    the runtime, not IIS's own CLR hosting), **Start Mode: AlwaysRunning** recommended.
 3. Extract the deployment zip's contents directly into `C:\websites\rite\` (so `Rite.Api.exe`,
@@ -51,8 +55,9 @@ Locally instead: `./scripts/publish-rite-api.ps1` from the repo root produces th
 5. Verify locally on the VM: `https://localhost/health` (or the bound hostname) returns
    `{"status":"ok"}`. The database and `media\` folder are created automatically on first run —
    nothing to pre-seed.
-6. Verify from outside the VM: `https://rite.makeboldspark.com/health`, and that `/` serves the
-   React site (not a 404 or IIS's default page).
+6. Verify from outside the VM: `https://rite.makeboldspark.com/health`, that `/` serves the
+   React site (not a 404 or IIS's default page), and that `http://rite.makeboldspark.com/`
+   redirects to the `https://` address.
 
 ## Redeploying an update
 
