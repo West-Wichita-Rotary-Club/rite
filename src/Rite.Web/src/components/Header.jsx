@@ -1,6 +1,7 @@
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useLanguage } from "../i18n.jsx";
 import { useAccount } from "../context/AccountContext.jsx";
+import { useBoard } from "../context/BoardContext.jsx";
 import { SECTIONS } from "./SubNav.jsx";
 
 const isWithin = (pathname, page) => pathname === page || pathname.startsWith(`${page}/`);
@@ -8,6 +9,7 @@ const isWithin = (pathname, page) => pathname === page || pathname.startsWith(`$
 export function Header() {
   const { t, lang, setLang } = useLanguage();
   const { account, signOut } = useAccount();
+  const { canUse, unread } = useBoard();
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
@@ -51,6 +53,22 @@ export function Header() {
           </div>
           {account ? (
             <>
+              {canUse && (
+                <NavLink to="/board" className="button ghost">
+                  {t("nav.board")}
+                  {unread > 0 && (
+                    <span className="unread-count">
+                      {unread > 99 ? "99+" : unread}
+                      <span className="visually-hidden"> {t("board.unread")}</span>
+                    </span>
+                  )}
+                </NavLink>
+              )}
+              {(account.isEditor || account.isCoordinator) && (
+                <NavLink to="/edit" className="button ghost">
+                  {t("cms.navLink")}
+                </NavLink>
+              )}
               {account.isCoordinator && (
                 <NavLink to="/coordinator" className="button ghost">
                   {t("labels.coordinatorNavLink")}

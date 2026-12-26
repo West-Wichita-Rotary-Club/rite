@@ -71,7 +71,9 @@ a {
   margin: 0 auto;
   padding: 14px 18px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 14px;
 }
 
@@ -80,6 +82,7 @@ a {
   align-items: center;
   gap: 12px;
   min-width: 210px;
+  margin-right: auto;
   text-decoration: none;
 }
 
@@ -124,7 +127,6 @@ a {
   flex-wrap: nowrap;
   align-items: center;
   gap: 2px;
-  margin-left: auto;
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
@@ -163,8 +165,10 @@ a {
 }
 
 .header-actions {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: 10px;
 }
@@ -301,6 +305,8 @@ a:focus-visible {
 }
 
 .child-nav-button {
+  border: 0;
+  background: transparent;
   padding: 8px 16px;
   border-radius: 999px;
   color: var(--charcoal);
@@ -520,6 +526,144 @@ figure.profile-content-item {
   display: block;
   margin-top: 12px;
   border-radius: 6px;
+}
+
+.cms-pair,
+.cms-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.cms-form {
+  display: grid;
+  gap: 16px;
+}
+
+.cms-group {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.cms-group > .button {
+  justify-self: start;
+}
+
+.cms-group select,
+.cms-group input:not([type="checkbox"]) {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.cms-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cms-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 18px;
+  margin: 18px 0;
+}
+
+.cms-list {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cms-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cms-item > div:first-child {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.cms-item h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.cms-item .form-actions {
+  margin-top: 0;
+}
+
+.cms-change {
+  margin-top: 16px;
+}
+
+.cms-scroll {
+  overflow-x: auto;
+}
+
+.unread-count {
+  display: inline-block;
+  min-width: 22px;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--cranberry);
+  color: var(--white);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Read out by screen readers, not shown */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.meta .pending-badge {
+  margin-left: 8px;
+}
+
+.board-list {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.board-list h2,
+.board-list h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.board-text {
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.board-form {
+  display: grid;
+  gap: 16px;
 }
 
 .memory-text {
@@ -1035,11 +1179,11 @@ figure.profile-content-item {
   .header-inner {
     align-items: flex-start;
     flex-direction: column;
+    flex-wrap: nowrap;
   }
 
   .nav {
     width: 100%;
-    margin-left: 0;
     overflow-x: visible;
     flex-wrap: wrap;
   }

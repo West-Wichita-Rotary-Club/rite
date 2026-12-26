@@ -36,6 +36,11 @@
             "description": "Audience landing views that surface this FAQ entry. Closed set. An entry with no audiences tag is treated as recruiting-visible by default.",
             "items": { "type": "string", "enum": ["alumni", "active", "recruiting"] }
           },
+          "category": {
+            "type": "string",
+            "enum": ["general", "host"],
+            "description": "host entries also appear under the host-family questions on the Participate page."
+          },
           "claimStatus": {
             "type": "string",
             "enum": ["verified_official", "verified_official_but_dated", "verified_drive", "partly_verified_official", "synthesized", "inferred", "needs_confirmation"],

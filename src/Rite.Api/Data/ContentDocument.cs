@@ -1,13 +1,14 @@
 namespace Rite.Api.Data;
 
-// One row per content surface, storing that surface's content verbatim as JSON.
-// Deliberately not normalized into per-field relational columns yet: the seven
-// docs/content/*.json files (and the schools list) vary too much in nested shape
-// (e.g. alumni participation is either years[] or a range{}) to commit to a fixed
-// schema before any real consumer has driven actual query needs.
+// One row per content surface: the published content, as one JSON document. Kept
+// as JSON because the surfaces vary too much in nested shape to share columns.
+// Filled from docs/content/*.json once, then owned by the database: every later
+// change goes through Cms/CmsEndpoints.cs.
 public class ContentDocument
 {
     public required string Surface { get; set; }
     public required string Json { get; set; }
-    public required DateTimeOffset SeededAt { get; set; }
+
+    // Also the concurrency token: two changes published at once can't overwrite each other
+    public required DateTimeOffset UpdatedAt { get; set; }
 }

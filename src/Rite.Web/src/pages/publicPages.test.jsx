@@ -59,7 +59,7 @@ describe("public pages", () => {
 
   it("shows host-family questions and recruiting stories on the Participate page", async () => {
     open("/participate");
-    for (const faq of content("faq").faqs.filter((item) => item.id.startsWith("host-faq"))) {
+    for (const faq of content("faq").faqs.filter((item) => item.category === "host")) {
       expect(await screen.findByText(faq.answer.en)).toBeInTheDocument();
     }
     const story = content("stories").stories.find((item) => item.audiences.includes("recruiting"));

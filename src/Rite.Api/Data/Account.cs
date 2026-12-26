@@ -25,6 +25,14 @@ public class Account
     // command in Accounts/AccountCommands.cs (or a direct database edit).
     public bool IsCoordinator { get; set; }
 
+    // May propose changes to the site's content (Cms/CmsEndpoints.cs). Granted by a
+    // coordinator; like IsCoordinator, never bound from a public request.
+    public bool IsEditor { get; set; }
+
+    // The members' message board (Board/BoardEndpoints.cs). A member can only ask;
+    // like IsCoordinator, never bound from a public request.
+    public BoardAccess BoardAccess { get; set; }
+
     // A coordinator-deactivated account can no longer sign in or use an existing
     // session (see AccountEndpoints.CurrentAccountAsync and LoginAsync) but its
     // data is retained, not deleted — the least-destructive option for a small

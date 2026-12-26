@@ -74,9 +74,9 @@ overwritten:
 
 ## Redeploying an update
 
-The SQLite database and `media\` have no schema migration mechanism yet (`EnsureCreatedAsync` only
-creates a database that doesn't exist — see `src/Rite.Api/Data/ContentSeeder.cs`); a schema change
-needs its own decision when it first happens, not assumed here.
+`src/Rite.Api/Data/DatabaseUpgrade.cs` adds missing tables and columns to a live database when the
+site starts. It only adds, so the previous version still works on an upgraded database after a
+rollback. A change that renames, removes or converts something needs its own decision.
 
 1. Stop the Application Pool in IIS (stopping the pool, not deleting the site, keeps the
    bindings/config intact).
@@ -102,8 +102,5 @@ empty database):
 
 - TLS certificate issuance/renewal process for `rite.makeboldspark.com` — VM/operator-specific,
   not an application concern.
-- No automated schema migration for a future `AlumniClaim`/`Memory`/`Account` shape change; the
-  first PS that needs one must decide the approach (EF Core migrations vs. a manual script) before
-  redeploying across that change.
 - No automated rollback or blue/green deployment — see "Redeploying an update" above for the
   manual process this program's scale currently uses.

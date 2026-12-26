@@ -10,7 +10,7 @@ export function Participate() {
   const { t, localize } = useLanguage();
   const faq = useContent(api.getFaq);
   const stories = useContent(api.getStories);
-  const hostFaqs = (faq.data?.faqs ?? []).filter((item) => item.id.startsWith("host-faq"));
+  const hostFaqs = (faq.data?.faqs ?? []).filter((item) => item.category === "host");
   const recruiting = (stories.data?.stories ?? []).filter((story) => story.audiences?.includes("recruiting"));
 
   return (

@@ -82,6 +82,18 @@ export function Coordinator() {
     }
   }
 
+  // One of api.makeEditor, api.removeEditor, api.makeBoardMember, api.removeBoardMember
+  async function setAccess(user, request) {
+    setPendingId(user.id);
+    const { ok, data } = await request(user.id);
+    setPendingId(null);
+    if (ok) {
+      setUsers((existing) => existing.map((other) => (other.id === user.id ? data : other)));
+    } else {
+      setError(t("labels.usersLoadError"));
+    }
+  }
+
   async function approveClaim(id) {
     setReviewPendingId(id);
     const { ok } = await api.approveClaim(id);
@@ -164,7 +176,15 @@ export function Coordinator() {
               <tr key={user.id}>
                 <td>
                   {user.email}
+                  {user.name && <div className="meta">{user.name}</div>}
                   {user.isCoordinator && <span className="pending-badge">{t("labels.coordinatorBadge")}</span>}
+                  {user.isEditor && <span className="pending-badge approved">{t("cms.editorBadge")}</span>}
+                  {user.boardAccess === "member" && (
+                    <span className="pending-badge approved">{t("board.badgeMember")}</span>
+                  )}
+                  {user.boardAccess === "requested" && !user.isCoordinator && (
+                    <span className="pending-badge">{t("board.badgeAsked")}</span>
+                  )}
                 </td>
                 <td>{user.role}</td>
                 <td>{user.isActive ? t("labels.statusActive") : t("labels.statusDeactivated")}</td>
@@ -176,7 +196,39 @@ export function Coordinator() {
                     onClick={() => setActive(user.id, !user.isActive)}
                   >
                     {user.isActive ? t("labels.deactivateButton") : t("labels.reactivateButton")}
-                  </button>
+                  </button>{" "}
+                  {!user.isCoordinator && (
+                    <>
+                      <button
+                        className="button ghost"
+                        type="button"
+                        disabled={pendingId === user.id}
+                        onClick={() => setAccess(user, user.isEditor ? api.removeEditor : api.makeEditor)}
+                      >
+                        {t(user.isEditor ? "cms.removeEditor" : "cms.makeEditor")}
+                      </button>{" "}
+                      {user.boardAccess !== "member" && (
+                        <button
+                          className={`button ${user.boardAccess === "requested" ? "gold" : "ghost"}`}
+                          type="button"
+                          disabled={pendingId === user.id}
+                          onClick={() => setAccess(user, api.makeBoardMember)}
+                        >
+                          {t("board.letIn")}
+                        </button>
+                      )}{" "}
+                      {(user.boardAccess === "member" || user.boardAccess === "requested") && (
+                        <button
+                          className="button ghost"
+                          type="button"
+                          disabled={pendingId === user.id}
+                          onClick={() => setAccess(user, api.removeBoardMember)}
+                        >
+                          {t(user.boardAccess === "member" ? "board.takeOut" : "board.decline")}
+                        </button>
+                      )}
+                    </>
+                  )}
                 </td>
               </tr>
             ))}

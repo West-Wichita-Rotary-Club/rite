@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Rite.Api.Board;
 using Rite.Api.Data;
 
 namespace Rite.Api.Accounts;
@@ -113,6 +114,33 @@ public static class AccountEndpoints
             .Produces(StatusCodes.Status401Unauthorized)
             .Produces(StatusCodes.Status403Forbidden)
             .Produces(StatusCodes.Status404NotFound);
+
+        group.MapPost("/users/{id:guid}/make-editor", (Guid id, HttpContext http, RiteDbContext db) =>
+                UpdateUserAsync(id, http, db, target => target.IsEditor = true))
+            .WithName("MakeEditor")
+            .WithSummary("Let an account propose content changes (coordinator-only)")
+            .RequireAuthorization()
+            .Produces<AccountSummary>(StatusCodes.Status200OK);
+
+        group.MapPost("/users/{id:guid}/remove-editor", (Guid id, HttpContext http, RiteDbContext db) =>
+                UpdateUserAsync(id, http, db, target => target.IsEditor = false))
+            .WithName("RemoveEditor")
+            .WithSummary("Stop an account proposing content changes (coordinator-only)")
+            .RequireAuthorization()
+            .Produces<AccountSummary>(StatusCodes.Status200OK);
+
+        group.MapPost("/users/{id:guid}/make-board-member", MakeBoardMemberAsync)
+            .WithName("MakeBoardMember")
+            .WithSummary("Let an account into the message board (coordinator-only)")
+            .RequireAuthorization()
+            .Produces<AccountSummary>(StatusCodes.Status200OK);
+
+        group.MapPost("/users/{id:guid}/remove-board-member", (Guid id, HttpContext http, RiteDbContext db) =>
+                UpdateUserAsync(id, http, db, target => target.BoardAccess = BoardAccess.None))
+            .WithName("RemoveBoardMember")
+            .WithSummary("Take away an account's access to the message board, or decline its request (coordinator-only)")
+            .RequireAuthorization()
+            .Produces<AccountSummary>(StatusCodes.Status200OK);
     }
 
     private static async Task<IResult> RegisterAsync(RegisterRequest request, RiteDbContext db, HttpContext http)
@@ -262,30 +290,28 @@ public static class AccountEndpoints
         return Results.Ok(accounts.Select(ToSummary).ToList());
     }
 
-    private static async Task<IResult> DeactivateUserAsync(Guid id, HttpContext http, RiteDbContext db)
+    private static Task<IResult> DeactivateUserAsync(Guid id, HttpContext http, RiteDbContext db) =>
+        UpdateUserAsync(id, http, db, target => target.IsActive = false);
+
+    private static Task<IResult> ReactivateUserAsync(Guid id, HttpContext http, RiteDbContext db) =>
+        UpdateUserAsync(id, http, db, target => target.IsActive = true);
+
+    private static async Task<IResult> MakeBoardMemberAsync(Guid id, HttpContext http, RiteDbContext db)
     {
-        var caller = await CurrentAccountAsync(http, db);
-        if (caller is null)
+        var isNew = false;
+        var result = await UpdateUserAsync(id, http, db, target =>
         {
-            return Results.Unauthorized();
-        }
-        if (!caller.IsCoordinator)
+            isNew = target.BoardAccess != BoardAccess.Member;
+            target.BoardAccess = BoardAccess.Member;
+        });
+        if (isNew)
         {
-            return Results.Forbid();
+            await BoardEndpoints.MarkAllReadAsync(db, id);
         }
-
-        var target = await db.Accounts.FindAsync(id);
-        if (target is null)
-        {
-            return Results.NotFound();
-        }
-
-        target.IsActive = false;
-        await db.SaveChangesAsync();
-        return Results.Ok(ToSummary(target));
+        return result;
     }
 
-    private static async Task<IResult> ReactivateUserAsync(Guid id, HttpContext http, RiteDbContext db)
+    private static async Task<IResult> UpdateUserAsync(Guid id, HttpContext http, RiteDbContext db, Action<Account> update)
     {
         var caller = await CurrentAccountAsync(http, db);
         if (caller is null)
@@ -303,7 +329,7 @@ public static class AccountEndpoints
             return Results.NotFound();
         }
 
-        target.IsActive = true;
+        update(target);
         await db.SaveChangesAsync();
         return Results.Ok(ToSummary(target));
     }
@@ -312,11 +338,12 @@ public static class AccountEndpoints
 
     private static AccountProfile ToProfile(Account account) => new(
         account.Email, account.Name, account.Role, account.Country, account.City,
-        account.Languages, account.Years, account.Bio, account.IsCoordinator);
+        account.Languages, account.Years, account.Bio, account.IsCoordinator, account.IsEditor,
+        account.BoardAccess.ToString().ToLowerInvariant());
 
     private static AccountSummary ToSummary(Account account) => new(
         account.Id, account.Email, account.Name, account.Role, account.IsActive,
-        account.IsCoordinator, account.CreatedAt);
+        account.IsCoordinator, account.IsEditor, account.BoardAccess.ToString().ToLowerInvariant(), account.CreatedAt);
 }
 
 public record RegisterRequest(
@@ -333,10 +360,11 @@ public record UpdateProfileRequest(
 // coordinator-only user-management UI at all.
 public record AccountProfile(
     string Email, string Name, string Role, string Country, string City, string Languages,
-    string Years, string Bio, bool IsCoordinator);
+    string Years, string Bio, bool IsCoordinator, bool IsEditor, string BoardAccess);
 
 // The response shape for the coordinator-only user-management endpoints.
 public record AccountSummary(
-    Guid Id, string Email, string Name, string Role, bool IsActive, bool IsCoordinator, DateTimeOffset CreatedAt);
+    Guid Id, string Email, string Name, string Role, bool IsActive, bool IsCoordinator, bool IsEditor,
+    string BoardAccess, DateTimeOffset CreatedAt);
 
 public record ErrorResponse(string Error);

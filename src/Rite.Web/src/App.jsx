@@ -17,6 +17,9 @@ import { Register } from "./pages/Register.jsx";
 import { Login } from "./pages/Login.jsx";
 import { Account } from "./pages/Account.jsx";
 import { Coordinator } from "./pages/Coordinator.jsx";
+import { ContentEditor } from "./pages/ContentEditor.jsx";
+import { Board } from "./pages/Board.jsx";
+import { BoardTopic } from "./pages/BoardTopic.jsx";
 import { NotFound } from "./pages/NotFound.jsx";
 
 export function App() {
@@ -40,6 +43,9 @@ export function App() {
         <Route path="login" element={<Login />} />
         <Route path="account" element={<Account />} />
         <Route path="coordinator" element={<Coordinator />} />
+        <Route path="edit" element={<ContentEditor />} />
+        <Route path="board" element={<Board />} />
+        <Route path="board/:id" element={<BoardTopic />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

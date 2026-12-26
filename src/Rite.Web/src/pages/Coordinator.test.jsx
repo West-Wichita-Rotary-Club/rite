@@ -16,6 +16,10 @@ vi.mock("../api.js", () => ({
     listAccounts: vi.fn(),
     deactivateAccount: vi.fn(),
     reactivateAccount: vi.fn(),
+    makeEditor: vi.fn(),
+    removeEditor: vi.fn(),
+    makeBoardMember: vi.fn(),
+    removeBoardMember: vi.fn(),
     getClaim: vi.fn(),
     listMemories: vi.fn(),
     listPendingClaims: vi.fn(),
@@ -130,6 +134,20 @@ describe("Coordinator", () => {
 
     await waitFor(() => expect(screen.getByText("Deactivated")).toBeInTheDocument());
     expect(api.deactivateAccount).toHaveBeenCalledWith(USERS[1].id);
+  });
+
+  it("lets someone who asked into the message board", async () => {
+    api.getCurrentAccount.mockResolvedValue({ ok: true, status: 200, data: COORDINATOR_PROFILE });
+    api.listAccounts.mockResolvedValue({ ok: true, status: 200, data: [USERS[0], { ...USERS[1], boardAccess: "requested" }] });
+    api.makeBoardMember.mockResolvedValue({ ok: true, status: 200, data: { ...USERS[1], boardAccess: "member" } });
+
+    renderCoordinator();
+    const row = (await screen.findByText("Asked to join the board")).closest("tr");
+    expect(within(row).getByText("Someone Else")).toBeInTheDocument();
+    fireEvent.click(within(row).getByText("Let into board"));
+
+    await waitFor(() => expect(within(row).getByText("Take off board")).toBeInTheDocument());
+    expect(api.makeBoardMember).toHaveBeenCalledWith(USERS[1].id);
   });
 
   it("does not deactivate when the confirmation is declined", async () => {

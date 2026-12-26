@@ -7,6 +7,7 @@
   "faqs": [
     {
       "id": "faq-1",
+      "category": "general",
       "question": { "en": "What does RITE stand for?", "es": "Que significa RITE?" },
       "answer": {
         "en": "RITE stands for Rotary Intercountry Teacher Exchange. Some historical materials use minor spelling variations, but this is the recommended public name.",
@@ -17,6 +18,7 @@
     },
     {
       "id": "faq-2",
+      "category": "general",
       "question": { "en": "What is the RITE program?", "es": "Que es el programa RITE?" },
       "answer": {
         "en": "RITE is a Rotary-led teacher exchange connecting the Wichita area with educators in Panama and Argentina. It combines professional development, school visits, cultural immersion, host-family experiences, and long-term relationships.",
@@ -27,6 +29,7 @@
     },
     {
       "id": "faq-3",
+      "category": "general",
       "question": { "en": "How does the inbound program work?", "es": "Como funciona el programa de recepcion?" },
       "answer": {
         "en": "Teachers from Panama and Argentina typically spend about four weeks in the Wichita area from mid-January to mid-February. They live with host families, visit schools, participate in community activities, and experience English in everyday settings.",
@@ -37,6 +40,7 @@
     },
     {
       "id": "faq-4",
+      "category": "general",
       "question": { "en": "How does the outbound program work?", "es": "Como funciona el programa de envio?" },
       "answer": {
         "en": "Selected Wichita-area teachers travel to Panama for approximately four weeks during summer break. They visit schools, collaborate with educators, share materials, and lead a practical seminar for teachers of English.",
@@ -47,6 +51,7 @@
     },
     {
       "id": "faq-5",
+      "category": "general",
       "question": { "en": "Is RITE only for English teachers?", "es": "RITE es solo para docentes de ingles?" },
       "answer": {
         "en": "The program centers on English education, and inbound participants are commonly teachers of English. Public outbound profiles include educators with backgrounds in English, Spanish, literacy, and related teaching fields. Current eligibility should be confirmed by the committee.",
@@ -57,6 +62,7 @@
     },
     {
       "id": "faq-6",
+      "category": "general",
       "question": { "en": "Do outbound teachers need to speak Spanish?", "es": "Los docentes de envio necesitan hablar espanol?" },
       "answer": {
         "en": "Spanish ability is clearly useful, and several public participant profiles highlight it, but the available sources do not establish a current formal requirement.",
@@ -67,6 +73,7 @@
     },
     {
       "id": "faq-7",
+      "category": "general",
       "question": { "en": "What do teachers study in the seminar?", "es": "Que estudian los docentes en el seminario?" },
       "answer": {
         "en": "Topics include pronunciation, phonics, sight words, vocabulary, comprehensible input, TPR, PWIM, sentence building, reading, writing, speaking, classroom management, differentiation, assessment, and low-resource adaptations.",
@@ -77,6 +84,7 @@
     },
     {
       "id": "faq-8",
+      "category": "general",
       "question": { "en": "What is a host family?", "es": "Que es una familia anfitriona?" },
       "answer": {
         "en": "A host family welcomes an inbound teacher into a Wichita-area home, supports everyday cultural and language immersion, and helps the teacher connect with the local schedule and community.",
@@ -87,6 +95,7 @@
     },
     {
       "id": "faq-9",
+      "category": "general",
       "question": { "en": "How long does hosting last?", "es": "Cuanto dura el hospedaje?" },
       "answer": {
         "en": "The inbound program lasts approximately four weeks, but the exact length of an individual host assignment and whether teachers rotate among households must be confirmed for each program year.",
@@ -97,6 +106,7 @@
     },
     {
       "id": "faq-10",
+      "category": "general",
       "question": { "en": "Who organizes RITE?", "es": "Quien organiza RITE?" },
       "answer": {
         "en": "The program was founded by Ralph and Armida Hight and has been supported by West Wichita and West Sedgwick County-Sunrise Rotary clubs, with additional area clubs participating. Official sources identify Dalia Hale and Shelli Kadel as long-term organizers. Current roles should be verified before publication.",
@@ -107,6 +117,7 @@
     },
     {
       "id": "faq-11",
+      "category": "general",
       "question": { "en": "Which Rotary district is involved?", "es": "Que distrito de Rotary participa?" },
       "answer": {
         "en": "The current district is Rotary District 5680. Older documents may refer to District 5690, which merged with District 5670 to form District 5680 in 2019.",
@@ -117,6 +128,7 @@
     },
     {
       "id": "faq-12",
+      "category": "general",
       "question": { "en": "How much does the program cost?", "es": "Cuanto cuesta el programa?" },
       "answer": {
         "en": "Current participant costs, program coverage, sponsorship, and reimbursement policies were not available in the reviewed sources. Publish details only after committee approval.",
@@ -127,6 +139,7 @@
     },
     {
       "id": "faq-13",
+      "category": "general",
       "question": { "en": "How do I apply?", "es": "Como puedo postularme?" },
       "answer": {
         "en": "Application procedures and deadlines should be posted once approved for the current cycle. Until then, interested teachers or hosts should use the official RITE contact route.",
@@ -137,6 +150,7 @@
     },
     {
       "id": "faq-14",
+      "category": "general",
       "question": { "en": "Can our school participate?", "es": "Nuestra escuela puede participar?" },
       "answer": {
         "en": "Schools can potentially host observations, demonstrations, conversations, or other professional exchange activities. The current school-partner process should be coordinated through the RITE committee.",
@@ -147,6 +161,7 @@
     },
     {
       "id": "faq-15",
+      "category": "general",
       "question": { "en": "Can I donate teaching materials?", "es": "Puedo donar materiales de ensenanza?" },
       "answer": {
         "en": "The outbound program has historically included materials and resources. Current needs, shipping constraints, and approved donation processes should be confirmed before collecting supplies.",
@@ -157,6 +172,7 @@
     },
     {
       "id": "faq-16",
+      "category": "general",
       "question": { "en": "How is impact measured?", "es": "Como se mide el impacto?" },
       "answer": {
         "en": "Historical participation counts are available, but the website should add annual reporting on teachers, schools, host families, professional-development hours, strategy use, student reach, and continuing relationships.",
@@ -167,6 +183,7 @@
     },
     {
       "id": "host-faq-1",
+      "category": "host",
       "question": { "en": "How long would a teacher stay with us?", "es": "Por cuanto tiempo se quedaria un docente con nosotros?" },
       "answer": {
         "en": "The overall inbound program is approximately four weeks, but the exact host assignment length and whether teachers rotate among households must be confirmed for each year.",
@@ -177,6 +194,7 @@
     },
     {
       "id": "host-faq-2",
+      "category": "host",
       "question": { "en": "Do we need to be a Rotary family?", "es": "Necesitamos ser una familia rotaria?" },
       "answer": {
         "en": "Host families have historically been recruited through area Rotary clubs. Current eligibility for non-Rotary households should be confirmed with the RITE committee.",
@@ -187,6 +205,7 @@
     },
     {
       "id": "host-faq-3",
+      "category": "host",
       "question": { "en": "What does a host family provide?", "es": "Que proporciona una familia anfitriona?" },
       "answer": {
         "en": "A safe and comfortable home base, agreed meals and transportation support, everyday conversation, and inclusion in family and community life. Exact requirements should be provided during host orientation.",
@@ -197,6 +216,7 @@
     },
     {
       "id": "host-faq-4",
+      "category": "host",
       "question": { "en": "Do we have to entertain our guest every day?", "es": "Debemos entretener a nuestro huesped todos los dias?" },
       "answer": {
         "en": "No. Visiting teachers have a professional schedule and also need personal time. Ordinary family life is an important part of the cultural exchange.",
@@ -207,6 +227,7 @@
     },
     {
       "id": "host-faq-5",
+      "category": "host",
       "question": { "en": "How are teachers and families matched?", "es": "Como se emparejan docentes y familias?" },
       "answer": {
         "en": "The program collects household and participant information to consider practical and personal compatibility. The current matching process should be described by the host-family coordinator.",
@@ -217,6 +238,7 @@
     },
     {
       "id": "host-faq-6",
+      "category": "host",
       "question": { "en": "What support is available?", "es": "Que apoyo esta disponible?" },
       "answer": {
         "en": "The RITE committee coordinates the program and should provide schedules, contacts, expectations, and help when questions or problems arise. Specific emergency and after-hours procedures are published only after committee approval.",
