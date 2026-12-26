@@ -188,6 +188,27 @@ describe("Coordinator", () => {
     await waitFor(() => expect(screen.queryByText(/Someone Else \(someone@example.com\)/)).not.toBeInTheDocument());
   });
 
+  it("shows a pending memory's photos so they can be checked before approval", async () => {
+    api.getCurrentAccount.mockResolvedValue({ ok: true, status: 200, data: COORDINATOR_PROFILE });
+    api.listAccounts.mockResolvedValue({ ok: true, status: 200, data: USERS });
+    const url = "/api/review/memories/memory-1/photos/photo-1";
+    const memory = {
+      id: "memory-1",
+      submitterEmail: "someone@example.com",
+      submitterName: "Someone Else",
+      title: "My first seminar",
+      text: "It was unforgettable.",
+      photos: [{ id: "photo-1", url }]
+    };
+    api.listPendingMemories.mockResolvedValue({ ok: true, status: 200, data: [memory] });
+
+    renderCoordinator();
+
+    const photo = await screen.findByAltText("Submitted photo 1: My first seminar");
+    expect(photo).toHaveAttribute("src", url);
+    expect(photo.closest("a")).toHaveAttribute("href", url);
+  });
+
   it("rejects a pending memory with a reason", async () => {
     api.getCurrentAccount.mockResolvedValue({ ok: true, status: 200, data: COORDINATOR_PROFILE });
     api.listAccounts.mockResolvedValue({ ok: true, status: 200, data: USERS });

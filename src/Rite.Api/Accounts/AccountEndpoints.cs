@@ -2,6 +2,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Rite.Api.Data;
 
@@ -14,6 +15,9 @@ namespace Rite.Api.Accounts;
 // mocked client-side (a separate, later increment).
 public static class AccountEndpoints
 {
+    // Text fields only, so far below the server's default limit
+    private const long MaxAccountRequestBytes = 64 * 1024;
+
     private static readonly PasswordHasher<Account> Hasher = new();
 
     // Used only to equalize LoginAsync's timing for an unknown email against a
@@ -33,9 +37,12 @@ public static class AccountEndpoints
                 "Creates a real, persisted account (email + password) and signs the caller in via " +
                 "a session cookie. 400 for an invalid email or a password under 8 characters; 409 " +
                 "if the email is already registered.")
+            .RequireRateLimiting(SignInLimit.Policy)
+            .WithMetadata(new RequestSizeLimitAttribute(MaxAccountRequestBytes))
             .Produces<AccountProfile>(StatusCodes.Status200OK)
             .Produces(StatusCodes.Status400BadRequest)
-            .Produces(StatusCodes.Status409Conflict);
+            .Produces(StatusCodes.Status409Conflict)
+            .Produces(StatusCodes.Status429TooManyRequests);
 
         group.MapPost("/login", LoginAsync)
             .WithName("LoginAccount")
@@ -43,8 +50,11 @@ public static class AccountEndpoints
             .WithDescription(
                 "401 for an unknown email or a wrong password alike — the response never reveals " +
                 "which one, so it can't be used to enumerate registered emails.")
+            .RequireRateLimiting(SignInLimit.Policy)
+            .WithMetadata(new RequestSizeLimitAttribute(MaxAccountRequestBytes))
             .Produces<AccountProfile>(StatusCodes.Status200OK)
-            .Produces(StatusCodes.Status401Unauthorized);
+            .Produces(StatusCodes.Status401Unauthorized)
+            .Produces(StatusCodes.Status429TooManyRequests);
 
         // Explicit (Delegate) cast: LogoutAsync's signature (a single HttpContext
         // parameter returning Task<IResult>, which is itself a Task) exactly matches
