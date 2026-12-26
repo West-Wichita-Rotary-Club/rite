@@ -1,0 +1,33 @@
+# One grouped pull request a month per ecosystem for small updates. Major versions
+# are left out on purpose and upgraded by hand; security updates are not affected.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /src/Rite.Web
+    schedule:
+      interval: monthly
+    groups:
+      web:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: nuget
+    directories:
+      - /src/Rite.Api
+      - /tests/Rite.Api.Tests
+    schedule:
+      interval: monthly
+    groups:
+      server:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
