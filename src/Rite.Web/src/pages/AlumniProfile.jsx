@@ -53,7 +53,7 @@ export function AlumniProfile() {
                 profile.memories.map((memory, index) => (
                   <div key={memory.id ?? index} className="profile-content-item">
                     <h3>{localize(memory.title)}</h3>
-                    <p>{localize(memory.text)}</p>
+                    <p>{localize(memory.body)}</p>
                   </div>
                 ))
               )}
@@ -63,13 +63,12 @@ export function AlumniProfile() {
               {(profile.pictures ?? []).length === 0 ? (
                 <p className="empty-note">{t("labels.noPictures")}</p>
               ) : (
-                <div className="function-badges">
-                  {profile.pictures.map((picture, index) => (
-                    <span key={index} className="year-pill">
-                      {localize(picture.caption) ?? picture.url}
-                    </span>
-                  ))}
-                </div>
+                profile.pictures.map((picture, index) => (
+                  <figure key={index} className="profile-content-item">
+                    <img className="community-photo" src={`/${picture.src}`} alt="" loading="lazy" />
+                    <figcaption>{localize(picture.caption)}</figcaption>
+                  </figure>
+                ))
               )}
             </div>
             <div className="profile-panel">

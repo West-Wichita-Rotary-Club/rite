@@ -57,7 +57,7 @@
        where it would evaluate too late to inform that target's own Inputs check — is
        both correct and the simpler option. -->
   <ItemGroup>
-    <RiteWebSourceFiles Include="$(RiteWebDir)\index.html;$(RiteWebDir)\src\**" />
+    <RiteWebSourceFiles Include="$(RiteWebDir)\index.html;$(RiteWebDir)\src\**;$(RiteWebDir)\public\**" />
   </ItemGroup>
 
   <Target Name="BuildRiteWeb" BeforeTargets="Build"

@@ -70,6 +70,17 @@ so `docs/` is no longer the only place to see it; retiring or redirecting `docs/
 tracked separately as ps-016, which waits on ps-008 (production deployment) since `docs/` is
 still the only thing actually live today.
 
+2026-12-26: the earlier port had left out the preview's About, Participate and Community pages, its
+home-page picture and audience cards, the club logo and the alumni photos. They are now in
+`src/Rite.Web`: `src/components/SubNav.jsx` defines the three top-level sections and the pages in
+each, and pictures live in `src/Rite.Web/public/assets/`. The Community page also shows
+coordinator-approved memories (`GET /api/community/memories`), which had no page before.
+`src/pages/publicPages.test.jsx` renders the public pages from the real `docs/content/*.json`, so a
+page that reads a field the content doesn't have fails the tests. Two parts of the preview were
+deliberately not carried over: the "Support RITE" form, which only pretended to send, and the offer
+of training modules and scheduling tools that don't exist. `docs/content/` remains the API's content
+source and must stay even when the preview is no longer published.
+
 ps-009 (2026-11-18) moved registration, sign-in, sign-out, and profile view/edit onto the real
 API: `src/Rite.Api/Accounts/AccountEndpoints.cs` adds a persisted `Account` entity (email +
 password hash, hashed via `Microsoft.AspNetCore.Identity.PasswordHasher<Account>`) and

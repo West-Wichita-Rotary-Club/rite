@@ -42,6 +42,7 @@ export const api = {
   getImpact: () => getJson("/api/impact"),
   getProgramCycle: () => getJson("/api/program-cycle"),
   getSchools: () => getJson("/api/schools"),
+  getCommunityMemories: () => getJson("/api/community/memories"),
   registerAccount: (payload) => accountRequest("/api/account/register", { method: "POST", body: payload }),
   loginAccount: (payload) => accountRequest("/api/account/login", { method: "POST", body: payload }),
   logoutAccount: () => accountRequest("/api/account/logout", { method: "POST" }),

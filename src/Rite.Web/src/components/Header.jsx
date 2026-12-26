@@ -1,42 +1,35 @@
-import { NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useLanguage } from "../i18n.jsx";
 import { useAccount } from "../context/AccountContext.jsx";
+import { SECTIONS } from "./SubNav.jsx";
 
-const NAV_ITEMS = [
-  { to: "/", key: "home" },
-  { to: "/history", key: "history" },
-  { to: "/stories", key: "stories" },
-  { to: "/alumni", key: "directory" },
-  { to: "/schools", key: "schools" },
-  { to: "/resources", key: "resources" },
-  { to: "/faq", key: "faq" },
-  { to: "/impact", key: "impact" }
-];
+const isWithin = (pathname, page) => pathname === page || pathname.startsWith(`${page}/`);
 
 export function Header() {
   const { t, lang, setLang } = useLanguage();
   const { account, signOut } = useAccount();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   return (
     <header className="site-header">
       <div className="header-inner">
         <NavLink to="/" className="brand">
+          <img src="/assets/WestWichitaRotary.png" alt="Rotary Club of West Wichita" />
           <div className="brand-mark">
             <span className="brand-title">RITE</span>
             <span className="brand-subtitle">{t("siteSub")}</span>
           </div>
         </NavLink>
         <nav className="nav" aria-label="Primary">
-          {NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === "/"}
-              className={({ isActive }) => `nav-button${isActive ? " active" : ""}`}
+          {Object.entries(SECTIONS).map(([key, pages]) => (
+            <Link
+              key={key}
+              to={pages[0].to}
+              className={`nav-button${pages.some((page) => isWithin(pathname, page.to)) ? " active" : ""}`}
             >
-              {t(`nav.${item.key}`)}
-            </NavLink>
+              {t(`nav.${key}`)}
+            </Link>
           ))}
         </nav>
         <div className="header-actions">

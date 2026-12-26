@@ -83,6 +83,12 @@ a {
   text-decoration: none;
 }
 
+.brand img {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
 .brand-mark {
   display: grid;
   gap: 2px;
@@ -273,6 +279,42 @@ a:focus-visible {
   border-radius: 8px;
   border-top: 6px solid var(--rotary-gold);
   box-shadow: var(--shadow-card);
+}
+
+.hero-panel img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.child-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 26px;
+  padding: 6px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--mist);
+}
+
+.child-nav-button {
+  padding: 8px 16px;
+  border-radius: 999px;
+  color: var(--charcoal);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.child-nav-button.active {
+  color: var(--white);
+  background: var(--azure);
 }
 
 .section-title {
@@ -467,6 +509,23 @@ a:focus-visible {
   border: 1px solid var(--border);
 }
 
+figure.profile-content-item {
+  margin: 0 0 14px;
+}
+
+.community-photo {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  display: block;
+  margin-top: 12px;
+  border-radius: 6px;
+}
+
+.memory-text {
+  white-space: pre-line;
+}
+
 .memory-photo-draft {
   position: relative;
   display: inline-block;
@@ -549,6 +608,21 @@ a:focus-visible {
 .timeline-card p {
   margin: 0;
   line-height: 1.58;
+}
+
+/* A heading that starts a new part of a page, not a card */
+.section > h2.card-title:not(:first-child) {
+  margin-top: 44px;
+  font-size: 26px;
+}
+
+.section > h3.card-title {
+  margin-top: 28px;
+}
+
+.section > p {
+  max-width: 760px;
+  line-height: 1.65;
 }
 
 .meta {

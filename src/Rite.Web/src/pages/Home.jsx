@@ -3,11 +3,18 @@ import { useLanguage } from "../i18n.jsx";
 import { useContent } from "../hooks/useContent.js";
 import { api } from "../api.js";
 import { ContentStatus } from "../components/ContentStatus.jsx";
+import { ImpactStats } from "../components/ImpactStats.jsx";
+import { StoryCards } from "../components/StoryCards.jsx";
+
+const AUDIENCES = [
+  { key: "recruit", to: "/participate", band: "gold" },
+  { key: "alumni", to: "/community", band: "royal" },
+  { key: "active", to: "/resources", band: "turquoise" }
+];
 
 export function Home() {
-  const { t, localize } = useLanguage();
-  const { status, data, error } = useContent(api.getImpact);
-  const metrics = (data?.metrics ?? []).slice(0, 4);
+  const { t } = useLanguage();
+  const { status, data, error } = useContent(api.getStories);
 
   return (
     <>
@@ -18,7 +25,7 @@ export function Home() {
             <h1>{t("heroTitle")}</h1>
             <p>{t("heroBody")}</p>
             <div className="hero-actions">
-              <Link className="button gold" to="/history">
+              <Link className="button gold" to="/about">
                 {t("heroPrimary")}
               </Link>
               <Link className="button outline" to="/stories">
@@ -27,25 +34,39 @@ export function Home() {
             </div>
           </div>
           <div className="hero-panel">
-            <p>{t("sections.impactIntro")}</p>
+            <img src="/assets/RITE-Hero-Graphic.jpg" alt={t("areasAlt")} />
           </div>
         </div>
       </section>
 
       <section className="section">
-        <h2 className="section-title">{t("sections.impactTitle")}</h2>
-        <ContentStatus status={status} error={error} />
-        {status === "ready" && (
-          <div className="stats-grid">
-            {metrics.map((metric) => (
-              <div key={metric.id} className="stat-card">
-                <p className="stat-number">{metric.value}</p>
-                <p className="stat-label">{localize(metric.label)}</p>
-                {metric.asOf && <p className="stat-asof">{localize(metric.asOf)}</p>}
+        <h2 className="section-title">{t("audience.cardsTitle")}</h2>
+        <p className="section-lede">{t("audience.cardsIntro")}</p>
+        <div className="card-grid">
+          {AUDIENCES.map(({ key, to, band }) => (
+            <article key={key} className={`card ${band}`}>
+              <h3 className="card-title">{t(`audience.${key}Title`)}</h3>
+              <p>{t(`audience.${key}Body`)}</p>
+              <div className="form-actions">
+                <Link className="button ghost" to={to}>
+                  {t(`audience.${key}Cta`)}
+                </Link>
               </div>
-            ))}
-          </div>
-        )}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <h2 className="section-title">{t("sections.impactTitle")}</h2>
+        <p className="section-lede">{t("sections.impactIntro")}</p>
+        <ImpactStats limit={4} />
+      </section>
+
+      <section className="section">
+        <h2 className="section-title">{t("sections.storiesTitle")}</h2>
+        <ContentStatus status={status} error={error} />
+        <StoryCards stories={(data?.stories ?? []).slice(0, 3)} />
       </section>
     </>
   );

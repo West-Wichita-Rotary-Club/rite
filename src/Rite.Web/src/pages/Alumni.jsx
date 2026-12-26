@@ -4,6 +4,7 @@ import { useLanguage } from "../i18n.jsx";
 import { useContent } from "../hooks/useContent.js";
 import { api } from "../api.js";
 import { ContentStatus } from "../components/ContentStatus.jsx";
+import { SubNav } from "../components/SubNav.jsx";
 import { initials, participationYears } from "../lib/alumni.js";
 
 export function Alumni() {
@@ -28,6 +29,7 @@ export function Alumni() {
     <section className="section">
       <h1 className="section-title">{t("sections.directoryTitle")}</h1>
       <p className="section-lede">{t("sections.directoryIntro")}</p>
+      <SubNav section="community" />
       <ContentStatus status={status} error={error} />
       {status === "ready" && (
         <>
