@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 using Rite.Api.Accounts;
+using Rite.Api.Board;
+using Rite.Api.Cms;
 using Rite.Api.Community;
 using Rite.Api.Data;
 
@@ -46,6 +48,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     });
 builder.Services.AddAuthorization();
 builder.Services.AddSignInLimit(builder.Configuration);
+builder.Services.AddBoardLimit(builder.Configuration);
 
 // The keys that protect the session cookie. Under IIS they can otherwise live only
 // in memory, which signs everyone out whenever the app pool restarts.
@@ -64,7 +67,7 @@ builder.Services.AddOpenApi(options =>
         document.Info.Version = "v1";
         document.Info.Description = """
             Read-only, bilingual (English/Spanish) content for the RITE Community Archive,
-            mirrored from `docs/content/*.json` on every startup (ps-006). Each surface below
+            first filled from `docs/content/*.json`, then edited on the site. Each surface below
             returns its whole document as-is — there are no query/filter parameters yet.
 
             | Surface | Endpoint |
@@ -125,6 +128,9 @@ builder.Services.AddOpenApi(options =>
             | List approved claims | `GET /api/community/claims` |
             | List approved memories | `GET /api/community/memories` |
             | Get an approved memory's photo | `GET /api/community/memories/{id}/photos/{photoId}` |
+
+            Content editing for editors and coordinators is under `/api/cms`. The members' message
+            board is under `/api/board`: private to accounts a coordinator let in, never public.
             """;
         return Task.CompletedTask;
     });
@@ -174,7 +180,7 @@ var contentDirectory = Path.Combine(AppContext.BaseDirectory, "content");
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<RiteDbContext>();
-    await ContentSeeder.RefreshAsync(db, contentDirectory);
+    await ContentSeeder.SeedAsync(db, contentDirectory);
 
     if (AccountCommands.IsCommand(args))
     {
@@ -211,10 +217,16 @@ MapContentEndpoint(app, "schools", "GetSchools", "Schools and clubs", "Get the s
     "this one has no `docs/content/` file of its own — it's mirrored from `docs/js/content.js`'s " +
     "hardcoded array (see `Rite.Api.Data.SchoolsSeed`).");
 
+MapContentEndpoint(app, "site-text", "GetSiteText", "Page text", "Get changed page text",
+    "Bilingual menu, button and page wording that was changed on the site. Anything not listed " +
+    "keeps the wording built into the web app.");
+
 app.MapAccountEndpoints();
 app.MapClaimAndMemoryEndpoints();
 app.MapReviewEndpoints();
 app.MapCommunityEndpoints();
+app.MapCmsEndpoints();
+app.MapBoardEndpoints();
 
 // An unmatched /api/* path (a typo'd surface, say) must keep 404ing rather than
 // silently falling through to the SPA's index.html below — MapFallbackToFile only

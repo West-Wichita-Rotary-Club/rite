@@ -10,7 +10,7 @@ public class ContentSeederTests : IDisposable
 {
     private static readonly string[] ExpectedSurfaces =
     [
-        "timeline", "stories", "alumni", "resources", "faq", "impact", "program-cycle", "schools"
+        "timeline", "stories", "alumni", "resources", "faq", "impact", "program-cycle", "schools", "site-text"
     ];
 
     private readonly string _dbPath = Path.Combine(Path.GetTempPath(), $"rite-seeder-tests-{Guid.NewGuid():N}.db");
@@ -25,10 +25,10 @@ public class ContentSeederTests : IDisposable
     }
 
     [Fact]
-    public async Task RefreshAsync_seeds_every_expected_surface()
+    public async Task SeedAsync_seeds_every_expected_surface()
     {
         using var db = CreateContext();
-        await ContentSeeder.RefreshAsync(db, _contentDirectory);
+        await ContentSeeder.SeedAsync(db, _contentDirectory);
 
         var surfaces = await db.ContentDocuments.Select(d => d.Surface).ToListAsync();
         Assert.Equal(ExpectedSurfaces.OrderBy(s => s), surfaces.OrderBy(s => s));
@@ -42,10 +42,10 @@ public class ContentSeederTests : IDisposable
     [InlineData("faq")]
     [InlineData("impact")]
     [InlineData("program-cycle")]
-    public async Task RefreshAsync_stores_the_source_file_verbatim(string surface)
+    public async Task SeedAsync_stores_the_source_file_verbatim(string surface)
     {
         using var db = CreateContext();
-        await ContentSeeder.RefreshAsync(db, _contentDirectory);
+        await ContentSeeder.SeedAsync(db, _contentDirectory);
 
         var expected = await File.ReadAllTextAsync(Path.Combine(_contentDirectory, $"{surface}.json"));
         var stored = await db.ContentDocuments.FindAsync(surface);
@@ -55,10 +55,10 @@ public class ContentSeederTests : IDisposable
     }
 
     [Fact]
-    public async Task RefreshAsync_seeds_schools_as_valid_json_with_four_entries()
+    public async Task SeedAsync_seeds_schools_as_valid_json_with_four_entries()
     {
         using var db = CreateContext();
-        await ContentSeeder.RefreshAsync(db, _contentDirectory);
+        await ContentSeeder.SeedAsync(db, _contentDirectory);
 
         var stored = await db.ContentDocuments.FindAsync("schools");
         Assert.NotNull(stored);
@@ -70,25 +70,58 @@ public class ContentSeederTests : IDisposable
     }
 
     [Fact]
-    public async Task RefreshAsync_is_idempotent_and_refreshes_rather_than_duplicates()
+    public async Task SeedAsync_keeps_content_that_was_edited_on_the_site()
+    {
+        using (var db = CreateContext())
+        {
+            await ContentSeeder.SeedAsync(db, _contentDirectory);
+            (await db.ContentDocuments.FindAsync("faq"))!.Json = """{"faqs":[]}""";
+            await db.SaveChangesAsync();
+        }
+
+        using var restarted = CreateContext();
+        await ContentSeeder.SeedAsync(restarted, _contentDirectory);
+
+        Assert.Equal(ExpectedSurfaces.Length, await restarted.ContentDocuments.CountAsync());
+        Assert.Equal("""{"faqs":[]}""", (await restarted.ContentDocuments.FindAsync("faq"))!.Json);
+    }
+
+    // The tables as version r2 created them on the live server
+    [Fact]
+    public async Task SeedAsync_upgrades_a_live_database_and_keeps_its_accounts()
     {
         using var db = CreateContext();
-        await ContentSeeder.RefreshAsync(db, _contentDirectory);
-        var firstSeededAt = (await db.ContentDocuments.FindAsync("schools"))!.SeededAt;
+        await db.Database.EnsureCreatedAsync();
+        await db.Database.ExecuteSqlRawAsync("""
+            DROP TABLE "SiteContent"; DROP TABLE "ContentChanges"; DROP TABLE "TranslationChecks";
+            ALTER TABLE "Accounts" DROP COLUMN "IsEditor"; ALTER TABLE "Accounts" DROP COLUMN "BoardAccess";
+            DROP TABLE "BoardPosts"; DROP TABLE "BoardTopics"; DROP TABLE "BoardReads"; DROP TABLE "BoardReports";
+            CREATE TABLE "ContentDocuments" ("Surface" TEXT NOT NULL PRIMARY KEY, "Json" TEXT NOT NULL, "SeededAt" TEXT NOT NULL);
+            INSERT INTO "ContentDocuments" VALUES ('faq', 'old', '2026-12-26');
+            INSERT INTO "Accounts" ("Id","Email","PasswordHash","Name","Role","Country","City","Languages","Years","Bio","CreatedAt","IsCoordinator","IsActive")
+            VALUES ('11111111-1111-1111-1111-111111111111','lead@example.com','x','Lead','','','','','','','2026-12-26 00:00:00+00:00',1,1);
+            """);
 
-        await Task.Delay(10);
-        await ContentSeeder.RefreshAsync(db, _contentDirectory);
+        await ContentSeeder.SeedAsync(db, _contentDirectory);
+        await ContentSeeder.SeedAsync(db, _contentDirectory);
 
-        var count = await db.ContentDocuments.CountAsync();
-        Assert.Equal(ExpectedSurfaces.Length, count);
-
-        var secondSeededAt = (await db.ContentDocuments.FindAsync("schools"))!.SeededAt;
-        Assert.True(secondSeededAt > firstSeededAt);
+        var account = await db.Accounts.SingleAsync();
+        Assert.True(account.IsCoordinator);
+        Assert.False(account.IsEditor);
+        Assert.Equal(BoardAccess.None, account.BoardAccess);
+        Assert.Empty(await db.BoardPosts.ToListAsync());
+        Assert.Empty(await db.BoardReports.ToListAsync());
+        Assert.Equal(ExpectedSurfaces.Length, await db.ContentDocuments.CountAsync());
+        Assert.Empty(await db.ContentChanges.ToListAsync());
     }
 
     public void Dispose()
     {
-        SqliteConnection.ClearAllPools();
+        // Only this database's: ClearAllPools would break tests running at the same time
+        using (var connection = new SqliteConnection($"Data Source={_dbPath}"))
+        {
+            SqliteConnection.ClearPool(connection);
+        }
         if (File.Exists(_dbPath))
         {
             File.Delete(_dbPath);

@@ -82,6 +82,14 @@ export function AccountProvider({ children }) {
     return ok;
   }
 
+  async function askToJoinBoard() {
+    const { ok, data } = await api.joinBoard();
+    if (ok) {
+      setProfile((existing) => ({ ...existing, boardAccess: "requested" }));
+    }
+    return { ok, error: data?.error };
+  }
+
   // claimPayload's participation rows must already be {role, yearFrom, yearTo}
   // ints (see lib/account.js's participationPayload) — the caller owns that
   // coercion since it has the raw form-state rows.
@@ -131,6 +139,7 @@ export function AccountProvider({ children }) {
       signIn,
       signOut,
       updateProfile,
+      askToJoinBoard,
       saveClaim,
       withdrawClaim,
       saveMemory,

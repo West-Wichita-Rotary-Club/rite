@@ -85,6 +85,33 @@ deliberately not carried over: the "Support RITE" form, which only pretended to 
 of training modules and scheduling tools that don't exist. `docs/content/` remains the API's content
 source and must stay even when the preview is no longer published.
 
+**2026-12-26: content is edited on the site, and the database owns it.** `docs/content/*.json` and
+the wording in `src/Rite.Web/src/i18n.jsx` are now only the starting point: `ContentSeeder` fills a
+surface once and never overwrites it, so changing those files does not change a site that is already
+running. The `/edit` page (`src/pages/ContentEditor.jsx`) covers every content surface plus page
+text; `src/Rite.Api/Cms/ContentSchema.cs` lists what can be edited, and the page builds its forms
+from it. Page text changed on the site is stored as the `site-text` surface and replaces the
+built-in wording by id, so renaming an i18n key drops an edit made to it.
+
+Editors (`Account.IsEditor`, granted by a coordinator on `/coordinator`) propose changes; a
+coordinator publishes, rejects or undoes them (`src/Rite.Api/Cms/CmsEndpoints.cs`), which is how
+Principles III and IV are met. `ContentChanges` keeps each item before and after, and a change is
+refused if the item was changed since it was proposed. `TranslationChecks` records the exact wording
+whose Spanish someone checked, so editing either language makes it unchecked again. Not covered:
+uploading pictures and changing the order of entries.
+
+**2026-12-26: members' message board** (`/board`, `src/Rite.Api/Board/BoardEndpoints.cs`,
+`src/pages/Board.jsx` and `BoardTopic.jsx`). An account asks to join and a coordinator lets it in on
+`/coordinator` (`Account.BoardAccess`); coordinators always have access. Nothing on the board is
+public, so messages appear without review: Principle III covers public release, and member safety is
+handled by reports (`BoardReports` keeps the wording as reported) and by coordinators removing
+messages. A removed message can be restored and only coordinators can read it; a message deleted by
+its author is erased. Members see names, never email addresses. Text only: no pictures or HTML.
+
+The unread count comes from `BoardReads` (the last message read per person and topic) and
+`src/context/BoardContext.jsx`, which asks again on each page change, once a minute, and when the
+tab is looked at again. There are no email alerts: the site cannot send email.
+
 ps-009 (2026-11-18) moved registration, sign-in, sign-out, and profile view/edit onto the real
 API: `src/Rite.Api/Accounts/AccountEndpoints.cs` adds a persisted `Account` entity (email +
 password hash, hashed via `Microsoft.AspNetCore.Identity.PasswordHasher<Account>`) and

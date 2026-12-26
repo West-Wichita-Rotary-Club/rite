@@ -17,6 +17,7 @@ public sealed class RiteApiFactory : WebApplicationFactory<Program>
         builder.UseSetting("MediaStorage:Root", _mediaRoot);
         // Every test client shares one address; the limit has its own test
         builder.UseSetting("SignInLimit:Attempts", "100000");
+        builder.UseSetting("BoardLimit:Posts", "100000");
     }
 
     protected override void Dispose(bool disposing)
@@ -24,7 +25,11 @@ public sealed class RiteApiFactory : WebApplicationFactory<Program>
         base.Dispose(disposing);
         // Sqlite's connection pool can outlive the disposed DbContext/host and
         // hold the file open; clear it before deleting the temp file.
-        SqliteConnection.ClearAllPools();
+        // Only this database's: ClearAllPools would break tests running at the same time
+        using (var connection = new SqliteConnection($"Data Source={_dbPath}"))
+        {
+            SqliteConnection.ClearPool(connection);
+        }
         if (File.Exists(_dbPath))
         {
             File.Delete(_dbPath);

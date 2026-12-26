@@ -1,9 +1,8 @@
 namespace Rite.Api.Data;
 
-// Refreshes every content surface from its source file on each startup, so the
-// database stays a faithful mirror of docs/content/*.json without needing a new
-// migration whenever that content changes. No write endpoint exists to diverge
-// from it.
+// Fills in a content surface the first time the site runs with it. After that the
+// database owns the content and people edit it on the site, so later changes to
+// docs/content/*.json do not reach a database that already has the surface.
 public static class ContentSeeder
 {
     private static readonly string[] FileBackedSurfaces =
@@ -11,41 +10,28 @@ public static class ContentSeeder
         "timeline", "stories", "alumni", "resources", "faq", "impact", "program-cycle"
     ];
 
-    public static async Task RefreshAsync(RiteDbContext db, string contentDirectory, CancellationToken cancellationToken = default)
+    public static async Task SeedAsync(RiteDbContext db, string contentDirectory, CancellationToken cancellationToken = default)
     {
-        await db.Database.EnsureCreatedAsync(cancellationToken);
-
-        var now = DateTimeOffset.UtcNow;
+        await DatabaseUpgrade.RunAsync(db, cancellationToken);
 
         foreach (var surface in FileBackedSurfaces)
         {
             var path = Path.Combine(contentDirectory, $"{surface}.json");
-            if (!File.Exists(path))
-            {
-                throw new FileNotFoundException(
-                    $"Expected seed content for surface '{surface}' at {path}.", path);
-            }
-
-            var json = await File.ReadAllTextAsync(path, cancellationToken);
-            Upsert(db, surface, json, now);
+            await AddIfMissingAsync(db, surface, () => File.ReadAllText(path));
         }
 
-        Upsert(db, "schools", SchoolsSeed.ToJson(), now);
+        await AddIfMissingAsync(db, "schools", SchoolsSeed.ToJson);
+        // Only wording changed on the site; src/Rite.Web/src/i18n.jsx has the rest
+        await AddIfMissingAsync(db, "site-text", () => """{"items":[]}""");
 
         await db.SaveChangesAsync(cancellationToken);
     }
 
-    private static void Upsert(RiteDbContext db, string surface, string json, DateTimeOffset seededAt)
+    private static async Task AddIfMissingAsync(RiteDbContext db, string surface, Func<string> read)
     {
-        var existing = db.ContentDocuments.Find(surface);
-        if (existing is null)
+        if (await db.ContentDocuments.FindAsync(surface) is null)
         {
-            db.ContentDocuments.Add(new ContentDocument { Surface = surface, Json = json, SeededAt = seededAt });
-        }
-        else
-        {
-            existing.Json = json;
-            existing.SeededAt = seededAt;
+            db.ContentDocuments.Add(new ContentDocument { Surface = surface, Json = read(), UpdatedAt = DateTimeOffset.UtcNow });
         }
     }
 }

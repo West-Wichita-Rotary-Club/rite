@@ -16,6 +16,7 @@ export const SECTIONS = {
   ],
   community: [
     { to: "/community", key: "community" },
+    { to: "/board", key: "board" },
     { to: "/alumni", key: "directory" },
     { to: "/stories", key: "stories" },
     { to: "/resources", key: "resources" }

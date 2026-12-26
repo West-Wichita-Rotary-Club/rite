@@ -7,7 +7,8 @@ import { SubNav } from "../components/SubNav.jsx";
 export function History() {
   const { t, localize } = useLanguage();
   const { status, data, error } = useContent(api.getTimeline);
-  const milestones = data?.milestones ?? [];
+  // By first year, because new entries are added to the end on the site
+  const milestones = [...(data?.milestones ?? [])].sort((a, b) => parseInt(a.year, 10) - parseInt(b.year, 10));
 
   return (
     <section className="section">
