@@ -1,5 +1,6 @@
 using ApiTestSpark;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 using Rite.Api.Accounts;
 using Rite.Api.Community;
@@ -44,6 +45,17 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         };
     });
 builder.Services.AddAuthorization();
+builder.Services.AddSignInLimit(builder.Configuration);
+
+// The keys that protect the session cookie. Under IIS they can otherwise live only
+// in memory, which signs everyone out whenever the app pool restarts.
+if (builder.Configuration["DataProtection:KeyPath"] is { Length: > 0 } keyPath)
+{
+    builder.Services.AddDataProtection()
+        .SetApplicationName("Rite.Api")
+        .PersistKeysToFileSystem(new DirectoryInfo(keyPath));
+}
+
 builder.Services.AddOpenApi(options =>
 {
     options.AddDocumentTransformer((document, _, _) =>
@@ -101,6 +113,7 @@ builder.Services.AddOpenApi(options =>
             | Approve a claim | `POST /api/review/claims/{id}/approve` |
             | Reject a claim | `POST /api/review/claims/{id}/reject` |
             | List pending memories | `GET /api/review/memories` |
+            | Get a submitted memory's photo | `GET /api/review/memories/{id}/photos/{photoId}` |
             | Approve a memory | `POST /api/review/memories/{id}/approve` |
             | Reject a memory | `POST /api/review/memories/{id}/reject` |
 
@@ -119,6 +132,18 @@ builder.Services.AddOpenApi(options =>
 
 var app = builder.Build();
 
+// Outside Development, plain-HTTP requests are redirected to HTTPS by the app
+// itself rather than relying on IIS configuration: an IIS port-80 binding alone
+// serves the site over HTTP, which would send login credentials and the
+// rite.auth cookie unencrypted. Under IIS the HTTPS port is supplied by the
+// ASP.NET Core Module from the site's 443 binding. Development stays plain HTTP
+// so `dotnet run` and the Vite dev proxy keep working without a dev certificate.
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHsts();
+    app.UseHttpsRedirection();
+}
+
 // src/Rite.Web's production build is copied into wwwroot/ at deploy time (ps-008)
 // and served from this same process/origin, so the SPA's API calls are same-origin
 // — no CORS policy is needed. UseStaticFiles/MapFallbackToFile also give the SPA's
@@ -129,6 +154,7 @@ app.UseStaticFiles();
 
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseRateLimiter();
 
 app.MapOpenApi();
 app.MapApiTestSpark(options =>
@@ -149,6 +175,11 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<RiteDbContext>();
     await ContentSeeder.RefreshAsync(db, contentDirectory);
+
+    if (AccountCommands.IsCommand(args))
+    {
+        return await AccountCommands.RunAsync(args, db, Console.Out);
+    }
 }
 
 app.MapGet("/health", () => TypedResults.Ok(new HealthResponse("ok")))
@@ -199,6 +230,7 @@ app.MapGet("/api/{**catchall}", () => Results.NotFound())
 app.MapFallbackToFile("index.html");
 
 app.Run();
+return 0;
 
 // Each surface is stored as one opaque JSON document (see Rite.Api.Data.ContentDocument),
 // not a fixed per-field schema, so the response body itself isn't declared as a C# type here

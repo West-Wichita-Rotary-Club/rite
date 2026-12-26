@@ -15,6 +15,8 @@ public sealed class RiteApiFactory : WebApplicationFactory<Program>
     {
         builder.UseSetting("ConnectionStrings:RiteDb", $"Data Source={_dbPath}");
         builder.UseSetting("MediaStorage:Root", _mediaRoot);
+        // Every test client shares one address; the limit has its own test
+        builder.UseSetting("SignInLimit:Attempts", "100000");
     }
 
     protected override void Dispose(bool disposing)

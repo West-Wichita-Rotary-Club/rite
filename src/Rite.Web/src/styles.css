@@ -459,6 +459,14 @@ a:focus-visible {
   background: var(--mist);
 }
 
+/* Uncropped, so a reviewer sees everything that would be published */
+.review-photo {
+  max-width: 280px;
+  max-height: 280px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
 .memory-photo-draft {
   position: relative;
   display: inline-block;

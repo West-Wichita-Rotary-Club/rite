@@ -8,7 +8,7 @@ export function Login() {
   const { t } = useLanguage();
   const { signIn } = useAccount();
   const navigate = useNavigate();
-  const [error, setError] = useState(false);
+  const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   async function handleSubmit(event) {
@@ -22,10 +22,10 @@ export function Login() {
     setSubmitting(false);
 
     if (result.ok) {
-      setError(false);
+      setError("");
       navigate("/account");
     } else {
-      setError(true);
+      setError(result.error === "too-many-attempts" ? "tooManyAttempts" : "invalidCredentials");
     }
   }
 
@@ -56,7 +56,7 @@ export function Login() {
           </button>
         </div>
         <p className="privacy-note login-notice">{t("labels.previewLoginNotice")}</p>
-        {error && <div className="status-panel warning">{t("labels.invalidCredentials")}</div>}
+        {error && <div className="status-panel warning">{t(`labels.${error}`)}</div>}
       </form>
     </section>
   );

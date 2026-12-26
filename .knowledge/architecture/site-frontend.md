@@ -90,8 +90,9 @@ ps-010 (2026-11-18) adds coordinator-only account management on top of ps-009's 
 boolean — deliberately **not** the existing `Role` field, which is free-text and self-editable via
 `RegisterRequest`/`UpdateProfileRequest`, so authorizing against it would let any registered user
 self-promote by setting their own profile's role to "coordinator". `IsCoordinator` is never bound
-from a public request body; the only way to set it today is a direct database edit (no promote
-workflow exists). A deactivated account can neither sign in (`LoginAsync`) nor use an existing
+from a public request body; the only way to set it is the server-console command
+`Rite.Api.exe make-coordinator <email>` (`src/Rite.Api/Accounts/AccountCommands.cs`, see
+`deployment.md`). A deactivated account can neither sign in (`LoginAsync`) nor use an existing
 session (`CurrentAccountAsync` now filters on `IsActive`, so deactivation takes effect
 immediately, not only on next sign-in) — verified end to end, including that an already-live
 session is cut off without waiting for a new login. `src/Rite.Web`'s `/coordinator` page (linked

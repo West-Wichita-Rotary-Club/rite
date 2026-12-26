@@ -10,7 +10,8 @@ const ROLES = ["teacher", "host", "leader", "coordinator", "school"];
 const ERROR_KEYS = {
   "invalid-email": "invalidEmail",
   "weak-password": "weakPassword",
-  "duplicate-email": "duplicateAccount"
+  "duplicate-email": "duplicateAccount",
+  "too-many-attempts": "tooManyAttempts"
 };
 
 export function Register() {

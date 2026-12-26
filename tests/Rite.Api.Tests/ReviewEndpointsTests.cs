@@ -217,4 +217,28 @@ public class ReviewEndpointsTests : IClassFixture<RiteApiFactory>
         var response = await coordinator.PostAsync($"/api/review/memories/{Guid.NewGuid()}/approve", null);
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
+
+    [Fact]
+    public async Task Pending_memory_photos_are_visible_to_a_coordinator_only()
+    {
+        var member = _factory.CreateClient();
+        (await member.PostAsJsonAsync("/api/account/register", RegisterPayload(UniqueEmail()))).EnsureSuccessStatusCode();
+        var jpeg = new byte[] { 0xFF, 0xD8, 0xFF, 0xD9 };
+        (await member.PostAsJsonAsync("/api/account/memories", new
+        {
+            title = "Photo review",
+            text = "A story",
+            newPhotos = new[] { "data:image/jpeg;base64," + Convert.ToBase64String(jpeg) }
+        })).EnsureSuccessStatusCode();
+
+        var coordinator = await CoordinatorClientAsync();
+        var queue = await coordinator.GetFromJsonAsync<JsonElement>("/api/review/memories");
+        var url = queue.EnumerateArray()
+            .Single(m => m.GetProperty("title").GetString() == "Photo review")
+            .GetProperty("photos")[0].GetProperty("url").GetString();
+
+        Assert.Equal(jpeg, await coordinator.GetByteArrayAsync(url));
+        Assert.Equal(HttpStatusCode.Forbidden, (await member.GetAsync(url)).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await _factory.CreateClient().GetAsync(url)).StatusCode);
+    }
 }

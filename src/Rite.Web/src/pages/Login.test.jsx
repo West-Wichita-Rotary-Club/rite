@@ -56,6 +56,14 @@ describe("Login", () => {
     await waitFor(() => expect(screen.getByText("Invalid email or password.")).toBeInTheDocument());
   });
 
+  it("says to wait after too many attempts", async () => {
+    api.loginAccount.mockResolvedValue({ ok: false, status: 429, data: { error: "too-many-attempts" } });
+    renderLogin();
+    submitLogin("pat@example.com", "password1");
+
+    await waitFor(() => expect(screen.getByText(/Too many attempts/)).toBeInTheDocument());
+  });
+
   it("signs in with the right credentials and navigates to the account page", async () => {
     api.loginAccount.mockResolvedValue({
       ok: true,

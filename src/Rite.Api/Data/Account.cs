@@ -21,8 +21,8 @@ public class Account
     // string above — Role is a free-text profile field anyone can set to
     // "coordinator" via RegisterRequest/UpdateProfileRequest, so authorizing
     // against it would let any user self-promote. IsCoordinator is never bound
-    // from any public request DTO; the only way to set it is a direct database
-    // edit (no promote workflow exists yet).
+    // from any public request DTO; the only way to set it is the server-console
+    // command in Accounts/AccountCommands.cs (or a direct database edit).
     public bool IsCoordinator { get; set; }
 
     // A coordinator-deactivated account can no longer sign in or use an existing

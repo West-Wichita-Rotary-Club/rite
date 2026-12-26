@@ -51,6 +51,15 @@ public static class ReviewEndpoints
             .Produces(StatusCodes.Status401Unauthorized)
             .Produces(StatusCodes.Status403Forbidden);
 
+        group.MapGet("/memories/{id:guid}/photos/{photoId:guid}", GetMemoryPhotoAsync)
+            .WithName("GetReviewMemoryPhoto")
+            .WithSummary("Stream a submitted memory's photo for review (coordinator-only)")
+            .RequireAuthorization()
+            .Produces(StatusCodes.Status200OK, contentType: "image/jpeg")
+            .Produces(StatusCodes.Status401Unauthorized)
+            .Produces(StatusCodes.Status403Forbidden)
+            .Produces(StatusCodes.Status404NotFound);
+
         group.MapPost("/memories/{id:guid}/approve", ApproveMemoryAsync)
             .WithName("ApproveMemory")
             .WithSummary("Approve a memory (coordinator-only)")
@@ -149,6 +158,27 @@ public static class ReviewEndpoints
         return Results.Ok(rows.OrderBy(r => r.m.CreatedAt).Select(r => ToMemoryReviewResponse(r.m, r.a)).ToList());
     }
 
+    // Photos publish together with their memory, so a coordinator has to be able to
+    // see them before approving (constitution Principle III: child and school privacy).
+    private static async Task<IResult> GetMemoryPhotoAsync(
+        Guid id, Guid photoId, HttpContext http, RiteDbContext db, MediaStorage media)
+    {
+        var forbidden = await RequireCoordinatorAsync(http, db);
+        if (forbidden is not null)
+        {
+            return forbidden;
+        }
+
+        var memory = await db.Memories.FindAsync(id);
+        if (memory is null)
+        {
+            return Results.NotFound();
+        }
+
+        var path = media.PhotoPath(memory.AccountId, memory.Id, photoId);
+        return File.Exists(path) ? Results.File(path, "image/jpeg") : Results.NotFound();
+    }
+
     private static async Task<IResult> ApproveMemoryAsync(Guid id, HttpContext http, RiteDbContext db)
     {
         var forbidden = await RequireCoordinatorAsync(http, db);
@@ -210,7 +240,11 @@ public static class ReviewEndpoints
         claim.SelfDeclaredName, claim.CreatedAt);
 
     private static MemoryReviewResponse ToMemoryReviewResponse(Memory memory, Account account) => new(
-        memory.Id, account.Email, account.Name, memory.Title, memory.Text, memory.CreatedAt);
+        memory.Id, account.Email, account.Name, memory.Title, memory.Text,
+        (JsonSerializer.Deserialize<List<Guid>>(memory.PhotoIdsJson) ?? [])
+            .Select(photoId => new MemoryPhotoRef(photoId, $"/api/review/memories/{memory.Id}/photos/{photoId}"))
+            .ToList(),
+        memory.CreatedAt);
 }
 
 public record ReviewDecisionRequest(string Reason);
@@ -222,4 +256,5 @@ public record ClaimReviewResponse(
     List<ParticipationRowRequest> Participation, string? SelfDeclaredName, DateTimeOffset CreatedAt);
 
 public record MemoryReviewResponse(
-    Guid Id, string SubmitterEmail, string SubmitterName, string Title, string Text, DateTimeOffset CreatedAt);
+    Guid Id, string SubmitterEmail, string SubmitterName, string Title, string Text,
+    List<MemoryPhotoRef> Photos, DateTimeOffset CreatedAt);

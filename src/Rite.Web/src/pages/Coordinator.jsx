@@ -237,6 +237,19 @@ export function Coordinator() {
             </p>
             <h4>{memory.title}</h4>
             <p>{memory.text}</p>
+            {memory.photos?.length > 0 && (
+              <div className="memory-photo-row">
+                {memory.photos.map((photo, index) => (
+                  <a href={photo.url} target="_blank" rel="noreferrer" key={photo.id}>
+                    <img
+                      className="review-photo"
+                      src={photo.url}
+                      alt={`${t("labels.reviewPhotoAlt")} ${index + 1}: ${memory.title}`}
+                    />
+                  </a>
+                ))}
+              </div>
+            )}
             <div className="form-actions">
               <button
                 className="button gold"
