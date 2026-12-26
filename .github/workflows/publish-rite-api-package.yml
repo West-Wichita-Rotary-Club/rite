@@ -16,16 +16,16 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "10.0.x"
       # Rite.Api.csproj's BuildRiteWeb target builds src/Rite.Web into wwwroot/
       # as part of a plain build, so Node is a build-time dependency of
       # Rite.Api itself (see .github/workflows/ci.yml's api-test job).
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
           cache: "npm"
@@ -37,7 +37,7 @@ jobs:
       # an artifact on download, so uploading the zip would hand the installer a
       # zip inside a zip. The downloaded artifact is itself the package.
       - name: Upload package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rite-api-deployment-package
           path: src/Rite.Api/bin/Release/net10.0/win-x64/publish/
