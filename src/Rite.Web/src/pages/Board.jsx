@@ -170,11 +170,11 @@ function Topics() {
         {(topics ?? []).map((topic) => (
           <li key={topic.id} className="card">
             <h2>
-              <Link to={`/board/${topic.id}`}>{topic.title}</Link>
+              <Link to={`/board/${topic.id}`}>{topic.title}</Link>{" "}
               {topic.unread > 0 && (
                 <span className="unread-count">
-                  {topic.unread}
-                  <span className="visually-hidden"> {t("board.unread")}</span>
+                  {topic.unread}{" "}
+                  <span className="visually-hidden">{t("board.unread")}</span>
                 </span>
               )}
               {topic.removed && <span className="pending-badge">{t("board.removedTopic")}</span>}

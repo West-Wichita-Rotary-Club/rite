@@ -55,11 +55,11 @@ export function Header() {
             <>
               {canUse && (
                 <NavLink to="/board" className="button ghost">
-                  {t("nav.board")}
+                  {t("nav.board")}{" "}
                   {unread > 0 && (
                     <span className="unread-count">
-                      {unread > 99 ? "99+" : unread}
-                      <span className="visually-hidden"> {t("board.unread")}</span>
+                      {unread > 99 ? "99+" : unread}{" "}
+                      <span className="visually-hidden">{t("board.unread")}</span>
                     </span>
                   )}
                 </NavLink>
