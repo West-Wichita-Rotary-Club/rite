@@ -4,13 +4,13 @@ Rotary Inter-country Teacher Exchange
 
 ## Static preview
 
-This repo includes a fully static public preview in `docs/`.
+The original static preview is in `docs/`, for reference.
 
 - Open `docs/index.html` directly for a local file preview, or serve `docs/` with any static file server.
 - All registration, resource, and API behavior is mocked in local JavaScript.
 - The preview uses local assets only and does not require a backend, database, Azure service, authentication provider, CDN, analytics script, or external API.
-- GitHub Pages deploys the committed `docs/` folder through `.github/workflows/pages.yml` after changes are merged to `main`.
-- As of ps-015, every surface this preview had — including the mocked account/login/registration/claim/memory UI — is also live on the production React site (`src/Rite.Web`), so this preview is no longer the only place to see any of it; it's kept as a fallback, not a required stop. As of ps-009, this preview's own account/login/registration stays a `localStorage` mock — only `src/Rite.Web`'s copy moved onto the real API. See `.knowledge/architecture/site-frontend.md`.
+- It is no longer published. The live site is https://rite.makeboldspark.com, built from `src/Rite.Web` and `src/Rite.Api`.
+- Keep `docs/content/`: the live site's history, stories, alumni, resources, FAQ, impact and program-cycle content comes from those files.
 
 ## Production API and React site
 

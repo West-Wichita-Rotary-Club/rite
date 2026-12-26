@@ -1,6 +1,6 @@
 # RITE Static Preview
 
-Product Owner TL;DR: This folder is the GitHub Pages preview for the RITE prototype. It is static, self-contained, and mocks future API behavior locally. Navigation follows a "big 3" model — About RITE, Participate, Community — with content sourced from a researched content package and every claim tagged with a verification status. The default anonymous-visitor experience leads with active-community and participation messaging rather than history.
+Product Owner TL;DR: This folder is the original static preview of the RITE prototype. It is no longer published (2026-12-26); the live site is https://rite.makeboldspark.com, which still takes its content from `content/`. It is static, self-contained, and mocks future API behavior locally. Navigation follows a "big 3" model — About RITE, Participate, Community — with content sourced from a researched content package and every claim tagged with a verification status. The default anonymous-visitor experience leads with active-community and participation messaging rather than history.
 
 ## Run Locally
 
@@ -58,4 +58,4 @@ This preview also simulates the future member experience end to end, entirely in
 
 ## Deploy
 
-The repository workflow `.github/workflows/pages.yml` uploads this folder to GitHub Pages when `main` is pushed or the workflow is run manually.
+Nothing publishes this folder. GitHub Pages was turned off on 2026-12-26, once the live site had everything the preview had.

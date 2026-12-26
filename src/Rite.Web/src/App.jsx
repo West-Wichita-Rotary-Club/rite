@@ -1,6 +1,9 @@
 import { Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout.jsx";
 import { Home } from "./pages/Home.jsx";
+import { About } from "./pages/About.jsx";
+import { Participate } from "./pages/Participate.jsx";
+import { Community } from "./pages/Community.jsx";
 import { History } from "./pages/History.jsx";
 import { Stories } from "./pages/Stories.jsx";
 import { Alumni } from "./pages/Alumni.jsx";
@@ -21,6 +24,9 @@ export function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
+        <Route path="about" element={<About />} />
+        <Route path="participate" element={<Participate />} />
+        <Route path="community" element={<Community />} />
         <Route path="history" element={<History />} />
         <Route path="stories" element={<Stories />} />
         <Route path="alumni" element={<Alumni />} />

@@ -3,6 +3,7 @@ import { useLanguage } from "../i18n.jsx";
 import { useContent } from "../hooks/useContent.js";
 import { api } from "../api.js";
 import { ContentStatus } from "../components/ContentStatus.jsx";
+import { SubNav } from "../components/SubNav.jsx";
 import { schoolSlug } from "../lib/schools.js";
 
 export function Schools() {
@@ -14,6 +15,7 @@ export function Schools() {
     <section className="section">
       <h1 className="section-title">{t("sections.schoolsTitle")}</h1>
       <p className="section-lede">{t("sections.schoolsIntro")}</p>
+      <SubNav section="participate" />
       <ContentStatus status={status} error={error} />
       {status === "ready" && (
         <div className="card-grid">

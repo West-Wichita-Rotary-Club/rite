@@ -57,6 +57,10 @@ and a trimmed copy of `docs/js/i18n.js`'s bilingual copy dictionary (`src/Rite.W
 Its own hostname decision and the production API's base URL are recorded in
 `src/Rite.Web/.env.production` and in ps-007's PR description.
 
+**2026-12-26: `docs/` is no longer published (ps-016).** GitHub Pages and its workflow were removed once
+`rite.makeboldspark.com` was live and complete. The folder stays as the API's content source. The
+decisions below are how it got there.
+
 **This folder's (`docs/`) fate, decided as part of ps-007:** kept live on GitHub Pages, scoped
 down to a fallback for the account/login/registration/claim/memory-composer UI — the one piece
 of the prior scope ps-007 explicitly left mocked and static. Every content surface's own mock
@@ -69,6 +73,17 @@ backend — still the mocked `localStorage` model — see `src/Rite.Web/src/cont
 so `docs/` is no longer the only place to see it; retiring or redirecting `docs/` itself is
 tracked separately as ps-016, which waits on ps-008 (production deployment) since `docs/` is
 still the only thing actually live today.
+
+2026-12-26: the earlier port had left out the preview's About, Participate and Community pages, its
+home-page picture and audience cards, the club logo and the alumni photos. They are now in
+`src/Rite.Web`: `src/components/SubNav.jsx` defines the three top-level sections and the pages in
+each, and pictures live in `src/Rite.Web/public/assets/`. The Community page also shows
+coordinator-approved memories (`GET /api/community/memories`), which had no page before.
+`src/pages/publicPages.test.jsx` renders the public pages from the real `docs/content/*.json`, so a
+page that reads a field the content doesn't have fails the tests. Two parts of the preview were
+deliberately not carried over: the "Support RITE" form, which only pretended to send, and the offer
+of training modules and scheduling tools that don't exist. `docs/content/` remains the API's content
+source and must stay even when the preview is no longer published.
 
 ps-009 (2026-11-18) moved registration, sign-in, sign-out, and profile view/edit onto the real
 API: `src/Rite.Api/Accounts/AccountEndpoints.cs` adds a persisted `Account` entity (email +
