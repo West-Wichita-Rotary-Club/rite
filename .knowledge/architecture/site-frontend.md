@@ -57,6 +57,10 @@ and a trimmed copy of `docs/js/i18n.js`'s bilingual copy dictionary (`src/Rite.W
 Its own hostname decision and the production API's base URL are recorded in
 `src/Rite.Web/.env.production` and in ps-007's PR description.
 
+**2026-12-26: `docs/` is no longer published (ps-016).** GitHub Pages and its workflow were removed once
+`rite.makeboldspark.com` was live and complete. The folder stays as the API's content source. The
+decisions below are how it got there.
+
 **This folder's (`docs/`) fate, decided as part of ps-007:** kept live on GitHub Pages, scoped
 down to a fallback for the account/login/registration/claim/memory-composer UI — the one piece
 of the prior scope ps-007 explicitly left mocked and static. Every content surface's own mock
