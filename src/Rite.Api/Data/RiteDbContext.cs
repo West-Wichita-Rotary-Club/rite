@@ -14,6 +14,7 @@ public class RiteDbContext(DbContextOptions<RiteDbContext> options) : DbContext(
     public DbSet<BoardPost> BoardPosts => Set<BoardPost>();
     public DbSet<BoardRead> BoardReads => Set<BoardRead>();
     public DbSet<BoardReport> BoardReports => Set<BoardReport>();
+    public DbSet<FeedbackItem> Feedback => Set<FeedbackItem>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

@@ -9,7 +9,7 @@ const isWithin = (pathname, page) => pathname === page || pathname.startsWith(`$
 export function Header() {
   const { t, lang, setLang } = useLanguage();
   const { account, signOut } = useAccount();
-  const { canUse, unread } = useBoard();
+  const { canUse, unread, newFeedback } = useBoard();
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
@@ -70,9 +70,20 @@ export function Header() {
                 </NavLink>
               )}
               {account.isCoordinator && (
-                <NavLink to="/coordinator" className="button ghost">
-                  {t("labels.coordinatorNavLink")}
-                </NavLink>
+                <>
+                  <NavLink to="/feedback/inbox" className="button ghost">
+                    {t("feedback.inboxLink")}{" "}
+                    {newFeedback > 0 && (
+                      <span className="unread-count">
+                        {newFeedback > 99 ? "99+" : newFeedback}{" "}
+                        <span className="visually-hidden">{t("feedback.isNew")}</span>
+                      </span>
+                    )}
+                  </NavLink>
+                  <NavLink to="/coordinator" className="button ghost">
+                    {t("labels.coordinatorNavLink")}
+                  </NavLink>
+                </>
               )}
               <NavLink to="/account" className="button ghost">
                 {account.name || account.email}

@@ -29,7 +29,7 @@ public static class SignInLimit
 
     // Production sits behind Cloudflare, so the connection's own address is
     // Cloudflare's and would put every visitor in one group.
-    private static string VisitorAddress(HttpContext http) =>
+    internal static string VisitorAddress(HttpContext http) =>
         http.Request.Headers["CF-Connecting-IP"].FirstOrDefault()
         ?? http.Connection.RemoteIpAddress?.ToString()
         ?? "unknown";

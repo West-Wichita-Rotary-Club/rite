@@ -1155,6 +1155,17 @@ figure.profile-content-item {
   gap: 18px;
 }
 
+.feedback-form {
+  display: grid;
+  gap: 18px;
+}
+
+.footer-link {
+  align-self: center;
+  color: var(--white);
+  font-weight: 700;
+}
+
 .footer p {
   margin: 0;
   color: #dfe9f7;

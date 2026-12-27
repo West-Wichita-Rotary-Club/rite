@@ -95,7 +95,7 @@ public class ContentSeederTests : IDisposable
         await db.Database.ExecuteSqlRawAsync("""
             DROP TABLE "SiteContent"; DROP TABLE "ContentChanges"; DROP TABLE "TranslationChecks";
             ALTER TABLE "Accounts" DROP COLUMN "IsEditor"; ALTER TABLE "Accounts" DROP COLUMN "BoardAccess";
-            DROP TABLE "BoardPosts"; DROP TABLE "BoardTopics"; DROP TABLE "BoardReads"; DROP TABLE "BoardReports";
+            DROP TABLE "BoardPosts"; DROP TABLE "BoardTopics"; DROP TABLE "BoardReads"; DROP TABLE "BoardReports"; DROP TABLE "Feedback";
             CREATE TABLE "ContentDocuments" ("Surface" TEXT NOT NULL PRIMARY KEY, "Json" TEXT NOT NULL, "SeededAt" TEXT NOT NULL);
             INSERT INTO "ContentDocuments" VALUES ('faq', 'old', '2026-12-26');
             INSERT INTO "Accounts" ("Id","Email","PasswordHash","Name","Role","Country","City","Languages","Years","Bio","CreatedAt","IsCoordinator","IsActive")
@@ -111,6 +111,7 @@ public class ContentSeederTests : IDisposable
         Assert.Equal(BoardAccess.None, account.BoardAccess);
         Assert.Empty(await db.BoardPosts.ToListAsync());
         Assert.Empty(await db.BoardReports.ToListAsync());
+        Assert.Empty(await db.Feedback.ToListAsync());
         Assert.Equal(ExpectedSurfaces.Length, await db.ContentDocuments.CountAsync());
         Assert.Empty(await db.ContentChanges.ToListAsync());
     }
