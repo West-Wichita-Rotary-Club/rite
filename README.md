@@ -9,7 +9,7 @@ The original static preview is in `docs/`, for reference.
 - Open `docs/index.html` directly for a local file preview, or serve `docs/` with any static file server.
 - All registration, resource, and API behavior is mocked in local JavaScript.
 - The preview uses local assets only and does not require a backend, database, Azure service, authentication provider, CDN, analytics script, or external API.
-- It is no longer published. The live site is https://rite.makeboldspark.com, built from `src/Rite.Web` and `src/Rite.Api`.
+- It is no longer published. The live site is https://rite-ict.org, built from `src/Rite.Web` and `src/Rite.Api`.
 - Keep `docs/content/`: a new database is filled from those files. After that, content is edited on the site. A new version of the files still updates the items that nobody has edited there.
 
 ## Production API and React site
@@ -47,7 +47,7 @@ The original static preview is in `docs/`, for reference.
   relative `/api/*` paths, proxied to `http://localhost:5159` in development by
   `vite.config.js` (set `VITE_DEV_PROXY_TARGET` in a local `.env.local` to point it at a
   different API instead, e.g. the live one once deployed).
-- Production hosting (ps-008): an existing VM, single domain `rite.makeboldspark.com` —
+- Production hosting (ps-008): an existing VM, single domain `rite-ict.org` —
   `src/Rite.Api` serves both the API and `src/Rite.Web`'s production build (copied into
   `wwwroot/` at deploy time) from the same origin, so no CORS policy is needed (constitution
   Principle X). There is no automated push to the VM — the "Build Rite.Api deployment package"

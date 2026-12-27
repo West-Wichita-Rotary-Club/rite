@@ -8,8 +8,10 @@ paths or IIS settings from scratch.
 
 ## Where this fits
 
-- Target host: the existing Windows VM, reachable at `rite.makeboldspark.com` (constitution
+- Target host: the existing Windows VM, reachable at `rite-ict.org` (constitution
   Principle X; roadmap Decisions, 2026-11-16/2026-11-17).
+- Since 2026-12-26 the address is `rite-ict.org`. The first one, `rite.makeboldspark.com`, redirects
+  to the same page there, so older links and printed QR codes keep working.
 - The application files, and the data that must survive every redeploy, live in separate folders
   on that VM. The SQLite database, the memory photos (`MediaStorage`) and the sign-in keys are all
   in the data folder; `appsettings.Production.json`, next to the application, points at them.
@@ -33,7 +35,7 @@ Locally instead: `./scripts/publish-rite-api.ps1` from the repo root produces th
   target framework, `net10.0`) installed — `Rite.Api.csproj` publishes framework-dependent
   (`SelfContained=false`) specifically so the VM's already-installed Hosting Bundle is reused
   rather than bundling the whole .NET runtime into every package.
-- **DNS**: `rite.makeboldspark.com` resolving to this VM. **TLS certificate** for that hostname
+- **DNS**: `rite-ict.org` resolving to this VM. **TLS certificate** for that hostname
   bound in IIS. Both are VM/network-operator setup, out of scope for this runbook and this PS —
   assumed already in place or handled separately.
 - **Firewall**: inbound 80/443 open to this VM.
@@ -55,7 +57,7 @@ overwritten:
 
 ## First-time install
 
-1. Create the IIS site: physical path set to the application folder, binding(s) for `rite.makeboldspark.com`
+1. Create the IIS site: physical path set to the application folder, binding(s) for `rite-ict.org`
    on 443 (with the TLS cert) and an `http` binding on 80. No IIS redirect rule is needed:
    outside Development the app itself answers any plain-HTTP request with a redirect to HTTPS
    and sends an HSTS header (`src/Rite.Api/Program.cs`), so the site and its login are never
@@ -68,8 +70,8 @@ overwritten:
 5. Verify locally on the VM: `https://localhost/health` (or the bound hostname) returns
    `{"status":"ok"}`. The database and `media\` folder are created automatically on first run —
    nothing to pre-seed.
-6. Verify from outside the VM: `https://rite.makeboldspark.com/health`, that `/` serves the
-   React site (not a 404 or IIS's default page), and that `http://rite.makeboldspark.com/`
+6. Verify from outside the VM: `https://rite-ict.org/health`, that `/` serves the
+   React site (not a 404 or IIS's default page), and that `http://rite-ict.org/`
    redirects to the `https://` address.
 
 ## Redeploying an update
@@ -83,7 +85,7 @@ rollback. A change that renames, removes or converts something needs its own dec
 2. Back up the application and data folders, then extract the new zip's contents into the
    application folder. Never replace `appsettings.Production.json` or anything in the data folder.
 3. Start the Application Pool again.
-4. Verify `https://rite.makeboldspark.com/health` from outside the VM.
+4. Verify `https://rite-ict.org/health` from outside the VM.
 
 If the new version fails health-check after starting, stop the pool, restore the previous zip's
 application files (keep the same data folder), and start the pool again — keep the last
@@ -100,7 +102,7 @@ empty database):
 
 ## Known gaps (explicitly out of scope here)
 
-- TLS certificate issuance/renewal process for `rite.makeboldspark.com` — VM/operator-specific,
+- TLS certificate issuance/renewal process for `rite-ict.org` — VM/operator-specific,
   not an application concern.
 - No automated rollback or blue/green deployment — see "Redeploying an update" above for the
   manual process this program's scale currently uses.
