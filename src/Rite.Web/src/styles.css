@@ -1203,7 +1203,16 @@ figure.profile-content-item {
   background: var(--mist);
 }
 
+.print-only {
+  display: none;
+}
+
 @media print {
+  .print-only {
+    display: block;
+    font-weight: 700;
+  }
+
   .site-header,
   .footer,
   .child-nav,

@@ -11,9 +11,8 @@ archive" framing) — see Themes, Mission & Identity Alignment.
 
 ## Current Baseline
 
-- **Shipped**: a fully static, mocked public preview lives in `docs/`, served via GitHub Pages
-  from `main`. As of ps-007, it's rescoped to the still-mocked account/login/claim flow only,
-  with a banner pointing everything else to the production stack once that's deployed
+- **Shipped**: the production site is live at `rite-ict.org`. The static preview in `docs/` is no
+  longer published (ps-016); `docs/content/` remains the source of the shipped content
   (`.knowledge/governance/constitution.md`, "Additional Constraints"; `docs/README.md`).
 - **Frontend structure**: the static preview's client code was split from a single
   2,582-line `docs/app.js` into six responsibility-scoped ES modules under `docs/js/`
@@ -21,18 +20,18 @@ archive" framing) — see Themes, Mission & Identity Alignment.
 - **Content model**: bilingual `docs/content/*.json` (English/Spanish), with matched `en`/`es`
   key counts confirmed clean across every content file in the 2026-11-15 site audit
   (`.devspark.work/audit/2026-11-15_results.md`).
-- **Built, not deployed**: the production architecture — ASP.NET Core MVC/Web API + SQLite
+- **Built and live**: the production architecture — ASP.NET Core MVC/Web API + SQLite
   (`src/Rite.Api`, ps-006) and a standalone React site (`src/Rite.Web`, ps-007), per constitution
-  Principle IX — is real and tested, but live nowhere yet. Hosting is an existing VM per
+  Principle IX — is real, tested, and live since 2026-12-26 at `rite-ict.org`. Hosting is an existing VM per
   Principle X (amended 2026-11-16, v1.2.0; see Decisions): `src/Rite.Api` serves both the API and
-  `src/Rite.Web`'s production build from one origin, `rite.makeboldspark.com` (combined-hosting
+  `src/Rite.Web`'s production build from one origin, `rite-ict.org` (combined-hosting
   decision, 2026-11-17 — see Decisions; supersedes ps-007's original two-hostname choice), media
-  stored VM-local unless a dedicated object-storage need is identified later. **Deployment is now
-  deliberately deferred**: the developer set the deployment MVP bar at full, real account
+  stored VM-local unless a dedicated object-storage need is identified later. **Deployment was
+  deliberately deferred until then**: the developer set the deployment MVP bar at full, real account
   functionality live on the API — registration/login (ps-009), user management (ps-010), real
   claims/memories (ps-017), and the review/approve workflow (ps-018) — rather than deploying the
-  content-only platform ps-006/ps-007 already deliver (2026-11-18 — see Decisions). `ps-008` now
-  depends on all four. ps-009 delivered 2026-11-18 (real cookie-session register/login/logout/
+  content-only platform ps-006/ps-007 already deliver (2026-11-18 — see Decisions). `ps-008`
+  depended on all four. ps-009 delivered 2026-11-18 (real cookie-session register/login/logout/
   profile in `src/Rite.Api`, replacing the mocked `localStorage` identity in `src/Rite.Web`),
   ps-010 delivered 2026-11-18 (coordinator-only account listing/deactivation, authorized against
   a new `IsCoordinator` boolean kept deliberately separate from the self-editable `Role` field),
@@ -40,13 +39,13 @@ archive" framing) — see Themes, Mission & Identity Alignment.
   `localStorage` mock for that data too), and ps-018 delivered 2026-11-21 (coordinator review
   queue and approve/reject for claims/memories, plus a new public `/api/community/*` surface for
   approved content — Principle III's first real implementation) — every item `ps-008` depends on
-  is now delivered; deployment is fully unblocked.
+  was delivered before the launch.
 - **Known gaps**: a single contributor accounts for 100% of commit history — bus factor 1
   (`.devspark.work/audit/commit-audit-2026-11-15.md`), tracked as an accepted risk (see
   Decisions). Test coverage and a CI gate were the other known gap (Principle XI, `adopting`)
   until ps-005 delivered them 2026-11-16. ps-006 and ps-007 delivered a deployable API and React
-  site, but neither is deployed anywhere — the target is an existing Windows VM, with both
-  reachable at the single hostname `rite.makeboldspark.com`, the API's SQLite database at
+  site, both deployed to an existing Windows VM and
+  reachable at the single hostname `rite-ict.org`, the API's SQLite database at
   `C:\websites\rite\` (see Decisions), not the Azure Web App/Linux path ps-006 was originally
   written against.
 
@@ -63,11 +62,11 @@ archive" framing) — see Themes, Mission & Identity Alignment.
    - ~~[ps-002: Stand up the production platform foundation](specs/complete/ps-002-platform-foundation.md)~~
      — dropped 2026-11-16, oversized; decomposed into ps-006 and ps-007 below.
    - [ps-006: Stand up the ASP.NET Core Web API and SQLite database](specs/complete/ps-006-platform-api.md)
-     (delivered 2026-11-16; deployment to the existing VM at `rite.makeboldspark.com` is a
-     tracked follow-up, see Decisions)
+     (delivered 2026-11-16; live on the existing VM at `rite-ict.org` since
+     2026-12-26, see Decisions)
    - [ps-007: Stand up the standalone React site on the new API](specs/complete/ps-007-platform-react-site.md)
-     (delivered 2026-11-17; deployment to the existing VM, combined with the API under
-     `rite.makeboldspark.com`, is a tracked follow-up, see Decisions)
+     (delivered 2026-11-17; live on the existing VM, combined with the API under
+     `rite-ict.org`, since 2026-12-26, see Decisions)
    - [ps-009: Real registration and login for a small user base](specs/complete/ps-009-real-registration-login.md)
      (delivered 2026-11-18)
    - [ps-010: User management on the API](specs/complete/ps-010-user-management-api.md)
@@ -78,12 +77,10 @@ archive" framing) — see Themes, Mission & Identity Alignment.
      (delivered 2026-11-19)
    - [ps-018: Editor/administrator review-and-approve workflow for claims and memories](specs/complete/ps-018-review-approve-claims-memories.md)
      (delivered 2026-11-21)
-   - [ps-008: Deploy the production platform to the existing VM](specs/ps-008-deploy-to-vm.md)
-     (depends on ps-009, ps-010, ps-017, ps-018 — the deployment MVP now requires full real
-     account functionality live on the API first, see Decisions; all four now delivered — fully
-     unblocked)
-   - [ps-016: Retire or redirect docs/ once the production stack is live](specs/ps-016-retire-docs-preview.md)
-     (depends on ps-008)
+   - [ps-008: Deploy the production platform to the existing VM](specs/complete/ps-008-deploy-to-vm.md)
+     (delivered 2026-12-26)
+   - [ps-016: Retire or redirect docs/ once the production stack is live](specs/complete/ps-016-retire-docs-preview.md)
+     (delivered 2026-12-26)
 3. **Content & Community Depth** — video oral history archive, school-specific pages, automated
    notifications for new community stories.
    - [ps-003: School and club profile pages](specs/complete/ps-003-school-club-pages.md)
@@ -105,8 +102,8 @@ ps-006/ps-007; see Decisions) — each a right-sized increment under its theme. 
 originally named in Themes 2–4 now has a recorded Prospective Spec (delivered, or proposed and
 awaiting its dependency). Theme 1's two deferred follow-ups (Spanish translation of the ratified
 mission copy, and a stakeholder one-pager) remain deliberately uncaptured — neither has a clear
-enough outcome yet to right-size (see Decisions). `ps-008` is now the only item in Theme 2 with
-every dependency delivered and nothing else blocking it — the critical-path item to pick up next.
+enough outcome yet to right-size (see Decisions). Every item in Theme 2 is now
+delivered or dropped.
 Add another PS with `/devspark-roadmap add a Prospective Spec for <outcome>`.
 
 ## Decisions
@@ -276,9 +273,29 @@ Add another PS with `/devspark-roadmap add a Prospective Spec for <outcome>`.
   "Approved," and the approved claim appeared on `/api/community/claims` with no account identifiers,
   while a still-pending memory correctly stayed private. `ps-008` now has every dependency
   (`ps-006`, `ps-007`, `ps-009`, `ps-010`, `ps-017`, `ps-018`) delivered — fully unblocked.
+- **2026-12-26** — The site moved to the program's own domain, `rite-ict.org`. The first address,
+  `rite.makeboldspark.com`, redirects to the same page there. Earlier entries keep the address that
+  was current when they were written. Constitution Principle X and its
+  "Current shipped surface" amended to match (CAP-2026-005, CAP-2026-006, v1.3.0 → v1.3.1).
 
 ## Delivered
 
+- **2026-12-26** — [ps-008: Deploy the production platform to the existing VM](specs/complete/ps-008-deploy-to-vm.md).
+  The API and React site run as one application on the existing VM, installed from a package built by
+  `.github/workflows/publish-rite-api-package.yml` or `scripts/publish-rite-api.ps1`; the runbook is
+  `.knowledge/architecture/deployment.md`. Verified from outside the VM at `rite-ict.org`: health
+  check, API, every public page, deep links, and private routes refusing anonymous visitors. Account
+  flows were exercised end to end against the same package before installing, not on the live site.
+  Delivered via
+  [#15](https://github.com/West-Wichita-Rotary-Club/rite/pull/15),
+  [#16](https://github.com/West-Wichita-Rotary-Club/rite/pull/16),
+  [#17](https://github.com/West-Wichita-Rotary-Club/rite/pull/17) and
+  [#23](https://github.com/West-Wichita-Rotary-Club/rite/pull/23).
+- **2026-12-26** — [ps-016: Retire or redirect docs/ once the production stack is live](specs/complete/ps-016-retire-docs-preview.md).
+  Retired rather than redirected: GitHub Pages and its workflow were removed after the preview's
+  missing pages were carried over to the production site, and the old preview address returns 404.
+  `docs/content/` stays as the API's content source. Delivered via
+  [West-Wichita-Rotary-Club/rite#24](https://github.com/West-Wichita-Rotary-Club/rite/pull/24).
 - **2026-11-21** — [ps-018: Editor/administrator review-and-approve workflow for claims and memories](specs/complete/ps-018-review-approve-claims-memories.md).
   Adds `Status` (Pending/Approved/Rejected, resetting to Pending on every save) and
   `RejectionReason` to `AlumniClaim`/`Memory`; a coordinator-only review queue

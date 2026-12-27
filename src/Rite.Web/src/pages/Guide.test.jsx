@@ -40,6 +40,11 @@ describe("Guide", () => {
     expect(screen.queryByRole("heading", { name: "Create your account" })).not.toBeInTheDocument();
   });
 
+  it("puts the site's address on the printed page only", async () => {
+    open("/guide");
+    expect(await screen.findByText("rite-ict.org/guide")).toHaveClass("print-only");
+  });
+
   it("uses a button name that was changed on the site", async () => {
     open("/guide?for=teacher", [{ id: "labels.memorySaveButton", text: { en: "Keep it safe", es: "" } }]);
     expect(await screen.findByText("Keep it safe")).toBeInTheDocument();

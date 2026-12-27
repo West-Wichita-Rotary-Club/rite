@@ -1,18 +1,18 @@
 ---
 id: ps-008
 title: Deploy the production platform to the existing VM
-status: proposed
+status: complete
 order: 50
 depends_on: [ps-006, ps-007, ps-009, ps-010, ps-017, ps-018]
 blockers: []
-delivery: []
+delivery: [https://github.com/West-Wichita-Rotary-Club/rite/pull/15, https://github.com/West-Wichita-Rotary-Club/rite/pull/16, https://github.com/West-Wichita-Rotary-Club/rite/pull/17, https://github.com/West-Wichita-Rotary-Club/rite/pull/23]
 ---
 
 # ps-008: Deploy the production platform to the existing VM
 
 ## Outcome
 
-`src/Rite.Api` is live and reachable at `rite.makeboldspark.com` on the existing Windows VM,
+`src/Rite.Api` is live and reachable at `rite-ict.org` on the existing Windows VM,
 serving both the API and `src/Rite.Web`'s production build from the same origin — the production
 surface constitution Principle IX and Principle X call for, replacing `docs/`'s static preview for
 every content surface it already covers.
@@ -25,7 +25,7 @@ site consuming it. Neither has ever been deployed (roadmap Decisions, 2026-11-16
 GitHub Pages for the React site (see Decisions) — `src/Rite.Api` now serves `src/Rite.Web`'s
 built static files directly (`UseDefaultFiles`/`UseStaticFiles`/`MapFallbackToFile`, with an
 explicit `/api/{**catchall}` 404 so an unmatched API path never falls through to the SPA), and
-both sides already call/link to `rite.makeboldspark.com` only — `rite-app.makeboldspark.com` is no
+both sides already call/link to `rite-ict.org` only — `rite-app.makeboldspark.com` is no
 longer part of this application. The CORS policy that existed for the two-hostname design has been
 removed; it's no longer needed since the SPA and API are same-origin. Verified locally: a fresh
 build copied into `src/Rite.Api/wwwroot/` serves the API, the SPA, and a client-side deep link
@@ -35,7 +35,7 @@ stale against the 2026-11-16 VM-hosting decision — its own header comment says
 today's combined-hosting decision too (it only ever published the API). The VM is a Windows host;
 the API's SQLite database path is decided (`C:\websites\rite\`) but nothing has been provisioned
 there yet. `docs/` remains the sole live production surface today, rescoped (ps-007) to the mocked
-account/login/claim flow with a banner pointing to `rite.makeboldspark.com` once it exists.
+account/login/claim flow with a banner pointing to `rite-ict.org` once it exists.
 A committed `src/Rite.Api/Properties/launchSettings.json` now pins local `dotnet run`/Visual
 Studio F5 to `http://localhost:5159`, matching `src/Rite.Web`'s dev proxy (previously only an
 uncommitted, differently-ported local file existed, which F5 would have used instead — silently
@@ -59,11 +59,11 @@ at all (IIS/ANCM needs it to launch the app); without one, publish silently omit
 ## Scope and Independence
 
 **In scope:** provision and deploy `src/Rite.Api` (which now also serves `src/Rite.Web`'s build)
-to the VM, reachable at `rite.makeboldspark.com`, with its SQLite database at
+to the VM, reachable at `rite-ict.org`, with its SQLite database at
 `C:\websites\rite\`; a deploy step that builds `src/Rite.Web` and copies its `dist/` into
 `src/Rite.Api/wwwroot/` before publish; a deploy mechanism that actually targets the VM, replacing
 or retiring the stale Azure-specific `deploy-api.yml`; confirm `docs/`'s banner correctly links to
-the now-live `rite.makeboldspark.com`.
+the now-live `rite-ict.org`.
 
 **Out of scope:** implementing real registration/login (`ps-009`), user management (`ps-010`),
 real claims/memories (`ps-017`), or the review-and-approve workflow (`ps-018`) — those are now
@@ -72,7 +72,7 @@ specific to this application (OS patching, general server hardening).
 
 **Standalone shipping boundary:** if this PS completes and every later roadmap item is canceled,
 the production platform (API + React site, one deployable unit) is live, real, and reachable at
-`rite.makeboldspark.com` — a complete, self-contained deployment, not a fragment of a larger
+`rite-ict.org` — a complete, self-contained deployment, not a fragment of a larger
 migration.
 
 ## Future Health
@@ -99,9 +99,13 @@ access/credentials, and whether the existing `deploy-api.yml` is adapted in plac
 
 ## Completion Expectations
 
-`rite.makeboldspark.com` serves the live API under `/api/*` and the live React site at every other
+`rite-ict.org` serves the live API under `/api/*` and the live React site at every other
 path (with working deep-link refresh), reachable over the public internet; the API's SQLite
 database is at `C:\websites\rite\` on the VM; `docs/`'s banner points at the live production site.
 Real registration/login, user management, and claim/memory submission-and-review are all working
 against the live API, not a mocked fallback — the deployment MVP this PS now waits on. Recognized
 complete once verified reachable from outside the VM.
+
+**Delivered 2026-12-26** via
+[West-Wichita-Rotary-Club/rite#23](https://github.com/West-Wichita-Rotary-Club/rite/pull/23). See
+the roadmap's Delivered section for the full summary.

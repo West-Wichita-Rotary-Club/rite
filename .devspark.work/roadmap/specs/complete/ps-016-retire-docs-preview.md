@@ -1,11 +1,11 @@
 ---
 id: ps-016
 title: Retire or redirect docs/ once the production stack is live
-status: proposed
+status: complete
 order: 40
 depends_on: [ps-008]
 blockers: []
-delivery: []
+delivery: [https://github.com/West-Wichita-Rotary-Club/rite/pull/24]
 ---
 
 # ps-016: Retire or redirect docs/ once the production stack is live
@@ -13,7 +13,7 @@ delivery: []
 ## Outcome
 
 `docs/`'s static preview no longer needs to exist as a separate, independently-maintained
-surface — once `rite.makeboldspark.com` is live and verified (ps-008) and now carries its own
+surface — once `rite-ict.org` is live and verified (ps-008) and now carries its own
 account/login/registration/claim/memory UI (ps-015), `docs/` has no unique content left. This PS
 either retires it (stop publishing it, archive the content) or turns it into a redirect to the
 live site — developer's call, recorded as a Decision when this PS starts.
@@ -29,9 +29,9 @@ visit at all.
 
 ## Scope and Independence
 
-**In scope:** once `rite.makeboldspark.com` is confirmed live and working (ps-008 done), either
+**In scope:** once `rite-ict.org` is confirmed live and working (ps-008 done), either
 (a) stop publishing `docs/` via `.github/workflows/pages.yml` and archive its content, or (b)
-replace `docs/`'s content with a simple redirect to `https://rite.makeboldspark.com`. Update
+replace `docs/`'s content with a simple redirect to `https://rite-ict.org`. Update
 `README.md`'s "Static preview" section to match whichever is chosen.
 
 **Out of scope:** deciding *when* ps-008 ships (not this PS's call); any content migration beyond
@@ -57,5 +57,9 @@ discussion that raised it; recorded as a Decision once chosen, not pre-decided h
 ## Completion Expectations
 
 `docs/` either no longer publishes (GitHub Pages workflow retired, content archived) or serves
-only a redirect to `rite.makeboldspark.com`; `README.md` reflects the chosen outcome. Recognized
+only a redirect to `rite-ict.org`; `README.md` reflects the chosen outcome. Recognized
 complete once verified — a visit to the old `docs/` URL no longer shows stale, duplicated content.
+
+**Delivered 2026-12-26** via
+[West-Wichita-Rotary-Club/rite#24](https://github.com/West-Wichita-Rotary-Club/rite/pull/24):
+retired rather than redirected. See the roadmap's Delivered section for the full summary.

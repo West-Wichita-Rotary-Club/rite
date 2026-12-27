@@ -22,6 +22,7 @@ export function Guide() {
     <section className="section guide">
       <h1 className="section-title">{t("guide.title")}</h1>
       <p className="section-lede">{t("guide.intro")}</p>
+      <p className="print-only">rite-ict.org/guide</p>
       <nav className="child-nav" aria-label={t("guide.title")}>
         {[...audiences, ALL].map((name) => (
           <Link

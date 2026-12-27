@@ -1,31 +1,19 @@
 <!--
 SYNC IMPACT REPORT
-Version change: 1.3.0 (was 1.2.0)
+Version change: 1.3.1 (was 1.3.0)
 Applied Amendments:
-  - CAP-2026-003 (APPROVED 2026-11-18, applied this version) — Principle IX's authentication
-    mandate relaxed: OpenID Connect/Auth0 is no longer required; a simple credential or
-    magic-link scheme is sufficient for this program's scale, with OpenID Connect adopted only if
-    a concrete future need justifies it. Proposal archived at
-    .archive/2026-11-18/governance/CAP-2026-003.md.
-  - CAP-2026-004 (APPROVED 2026-11-18, applied this version) — Principle XI corrected: its title
-    and body described a testing/CI gap that ps-005 had already closed on 2026-11-16; retitled
-    "XI. Test Coverage and CI Are Established" and reworded to describe the actual, now-enforced
-    practice; status changed from `adopting` to `enforced`. Proposal archived at
-    .archive/2026-11-18/governance/CAP-2026-004.md.
+  - CAP-2026-005 (APPROVED 2026-12-26, applied this version) — Principle X and the Stack constraint
+    name the program's own domain, `rite-ict.org`, instead of `makeboldspark.com` subdomains.
+    Proposal archived at .archive/2026-12-26/governance/CAP-2026-005.md.
+  - CAP-2026-006 (APPROVED 2026-12-26, applied this version) — "Current shipped surface" describes
+    the live site instead of the retired GitHub Pages preview. Proposal archived at
+    .archive/2026-12-26/governance/CAP-2026-006.md.
 Modified principles:
-  - IX. Production Architecture Is .NET API Plus Standalone React — authentication clause
-    reworded per CAP-2026-003; title and architecture mandate unchanged.
-  - XI. Testing and CI Are Not Yet Established → XI. Test Coverage and CI Are Established —
-    retitled and reworded per CAP-2026-004; status `adopting` → `enforced`.
-Modified sections: none
+  - X. Hosting Direction — address only; the hosting direction and media storage are unchanged.
+Modified sections: Additional Constraints (Stack, Current shipped surface)
 Added sections: none
 Removed sections: none
-Templates requiring updates:
-  - .knowledge/architecture/site-frontend.md — ✅ updated: removed its "pending a dedicated
-    future PS (OpenID Connect per Principle IX)" framing (no longer accurate under CAP-2026-003)
-    and its now-superseded claim that docs/ is the only place to see the mocked account UI (ps-015
-    delivered that into src/Rite.Web too, 2026-11-18); now also notes ps-016 (retire/redirect
-    docs/, waiting on ps-008).
+Templates requiring updates: none
 Follow-up TODOs: none
 -->
 
@@ -100,8 +88,8 @@ requirement) justifies the added complexity.
 
 ### X. Hosting Direction (adopting)
 
-Plan for hosting on an existing VM, with services reachable under `makeboldspark.com`
-subdomains — the API at `rite.makeboldspark.com`. Media (high-resolution photos, videos,
+Plan for hosting on an existing VM, with the site and its API reachable at the program's own
+domain, `rite-ict.org`. Media (high-resolution photos, videos,
 transcripts, and other archive assets) is stored on that VM's filesystem, with SQLite-managed
 metadata, unless and until a dedicated object-storage need is identified.
 
@@ -117,15 +105,16 @@ matching tests is incomplete, not merely untested.
 ## Additional Constraints
 
 - **Stack:** ASP.NET Core MVC/Web API, React (standalone, calling the API), SQLite, existing VM
-  hosting (`makeboldspark.com` subdomains). Starter: brownfield-from-prototype. Flavor:
+  hosting (`rite-ict.org`). Starter: brownfield-from-prototype. Flavor:
   west-wichita-rotary-design-system.
 - **Personas and profile fields:** teachers, host families, Rotary leaders, coordinators, school
   administrators; profiles carry country, city, languages, biography, and RITE exchange years.
 - **Content workflow:** members submit stories, classroom projects, curriculum resources, and
   media through a contributor workflow; editors and administrators approve before public release.
-- **Current shipped surface:** a fully static, mocked public preview lives in `docs/` (served via
-  GitHub Pages from `main`) — no backend, database, or hosting is live yet. Treat `docs/` as
-  the production site's content/IA reference, not as the target architecture (see Principle IX).
+- **Current shipped surface:** the production site is live at `rite-ict.org`: `src/Rite.Api` serves the
+  API and `src/Rite.Web`'s build. The static preview in `docs/` is no longer published.
+  `docs/content/` remains the source of the shipped content; the rest of `docs/` is history, not
+  the target architecture (see Principle IX).
 
 ## Development Workflow
 
@@ -144,5 +133,5 @@ This constitution supersedes Bold's `backbone.md` as RITE's current, authoritati
 product-identity document. Amendments follow DevSpark's own governance commands
 (`/devspark-evolve-constitution`, `/devspark-discover-constitution`) rather than direct edits.
 
-**Version**: 1.3.0 | **Originally ratified**: 2026-07-15 (as Bold backbone) |
-**Migrated to DevSpark**: 2026-11-15 | **Last Amended**: 2026-11-18
+**Version**: 1.3.1 | **Originally ratified**: 2026-07-15 (as Bold backbone) |
+**Migrated to DevSpark**: 2026-11-15 | **Last Amended**: 2026-12-26
