@@ -1,6 +1,6 @@
 # RITE Static Preview — Frontend Structure
 
-Product Owner TL;DR: The public static preview (`docs/`, served via GitHub Pages) is a
+Product Owner TL;DR: The static preview (`docs/`, no longer published since 2026-12-26) is a
 vanilla-JavaScript, no-build single-page app. Its logic lives in six ES modules under
 `docs/js/`, each with one responsibility, loaded by a small `docs/app.js` entry point.
 `docs/index.html` loads `app.js` as `<script type="module">` — the browser resolves the
@@ -58,7 +58,7 @@ Its own hostname decision and the production API's base URL are recorded in
 `src/Rite.Web/.env.production` and in ps-007's PR description.
 
 **2026-12-26: `docs/` is no longer published (ps-016).** GitHub Pages and its workflow were removed once
-`rite.makeboldspark.com` was live and complete. The folder stays as the API's content source. The
+the production site (now `rite-ict.org`) was live and complete. The folder stays as the API's content source. The
 decisions below are how it got there.
 
 **This folder's (`docs/`) fate, decided as part of ps-007:** kept live on GitHub Pages, scoped
