@@ -43,7 +43,6 @@ export function Register() {
       <h1 className="section-title">{t("sections.registerTitle")}</h1>
       <p className="section-lede">{t("sections.registerIntro")}</p>
       <form className="form-card" onSubmit={handleSubmit}>
-        <h2 className="form-title">{t("labels.fullName")}</h2>
         <div className="form-grid">
           <label className="field">
             {t("labels.fullName")}

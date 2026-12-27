@@ -32,6 +32,7 @@ public class EndpointTests : IClassFixture<RiteApiFactory>
     [InlineData("/api/faq", "faqs")]
     [InlineData("/api/impact", "metrics")]
     [InlineData("/api/program-cycle", "phases")]
+    [InlineData("/api/guide", "topics")]
     [InlineData("/api/schools", "schools")]
     public async Task Content_endpoint_returns_real_data_with_the_expected_array(string path, string arrayProperty)
     {

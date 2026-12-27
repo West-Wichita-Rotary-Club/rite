@@ -7,7 +7,7 @@ public static class ContentSeeder
 {
     private static readonly string[] FileBackedSurfaces =
     [
-        "timeline", "stories", "alumni", "resources", "faq", "impact", "program-cycle"
+        "timeline", "stories", "alumni", "resources", "faq", "impact", "program-cycle", "guide"
     ];
 
     public static async Task SeedAsync(RiteDbContext db, string contentDirectory, CancellationToken cancellationToken = default)

@@ -22,6 +22,7 @@ import { Board } from "./pages/Board.jsx";
 import { BoardTopic } from "./pages/BoardTopic.jsx";
 import { Feedback } from "./pages/Feedback.jsx";
 import { FeedbackInbox } from "./pages/FeedbackInbox.jsx";
+import { Guide } from "./pages/Guide.jsx";
 import { NotFound } from "./pages/NotFound.jsx";
 
 export function App() {
@@ -50,6 +51,7 @@ export function App() {
         <Route path="board/:id" element={<BoardTopic />} />
         <Route path="feedback" element={<Feedback />} />
         <Route path="feedback/inbox" element={<FeedbackInbox />} />
+        <Route path="guide" element={<Guide />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

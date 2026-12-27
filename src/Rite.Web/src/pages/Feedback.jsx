@@ -60,7 +60,7 @@ export function Feedback() {
       <h1 className="section-title">{t("feedback.title")}</h1>
       <p className="section-lede">{t("feedback.intro")}</p>
       <p>
-        {t("feedback.faqFirst")} <Link to="/faq">{t("nav.faq")}</Link>
+        {t("feedback.faqFirst")} <Link to="/faq">{t("nav.faq")}</Link> · <Link to="/guide">{t("guide.title")}</Link>
       </p>
       {/* Drawn once the account is known, so the email can start filled in */}
       {status !== "loading" && (

@@ -1,0 +1,419 @@
+{
+  "modelVersion": "2026-12-26",
+  "modelNotes": {
+    "en": "How-to guide shown on /guide. One step per line. Words in {braces} are ids of the site's own wording (src/Rite.Web/src/i18n.jsx) and are replaced by it. Spanish is model-drafted and unreviewed.",
+    "es": "Guía de uso que se muestra en /guide. Un paso por línea. Las palabras entre {llaves} son identificadores de los textos del sitio y se reemplazan por ellos. El español es un borrador sin revisar."
+  },
+  "topics": [
+    {
+      "id": "guide-register",
+      "audience": "everyone",
+      "title": {
+        "en": "Create your account",
+        "es": "Crear su cuenta"
+      },
+      "steps": {
+        "en": "Click {labels.register} at the top of the page.\nEnter your name, email and a password of at least 8 characters.\nChoose what describes you under {labels.role}, and fill in anything else you would like to share.\nClick {labels.registerButton}. You are signed in right away.",
+        "es": "Haga clic en {labels.register}, en la parte superior de la página.\nEscriba su nombre, su correo electrónico y una contraseña de al menos 8 caracteres.\nElija lo que lo describe en {labels.role} y complete lo demás que desee compartir.\nHaga clic en {labels.registerButton}. Su sesión se inicia de inmediato."
+      },
+      "tip": {
+        "en": "You can read almost everything on the site without an account. You need one to share memories and use the message board.",
+        "es": "Puede leer casi todo el sitio sin una cuenta. La necesita para compartir memorias y usar el foro de mensajes."
+      },
+      "picture": true
+    },
+    {
+      "id": "guide-sign-in",
+      "audience": "everyone",
+      "title": {
+        "en": "Sign in, or get help with your password",
+        "es": "Iniciar sesión o pedir ayuda con su contraseña"
+      },
+      "steps": {
+        "en": "Click {labels.signIn} at the top of the page and enter your email and password.\nIf you forgot your password, click {feedback.link} at the bottom of the page.\nChoose {feedback.kinds.question}, say that you need a new password, and give your email.\nA coordinator will arrange a new password and contact you.",
+        "es": "Haga clic en {labels.signIn}, en la parte superior de la página, y escriba su correo electrónico y su contraseña.\nSi olvidó su contraseña, haga clic en {feedback.link}, al final de la página.\nElija {feedback.kinds.question}, explique que necesita una contraseña nueva y dé su correo electrónico.\nUn coordinador se encargará de la contraseña nueva y se comunicará con usted."
+      },
+      "tip": {
+        "en": "Never send your old password to anyone, including a coordinator.",
+        "es": "Nunca envíe su contraseña anterior a nadie, ni siquiera a un coordinador."
+      }
+    },
+    {
+      "id": "guide-language",
+      "audience": "everyone",
+      "title": {
+        "en": "Switch between English and Spanish",
+        "es": "Cambiar entre inglés y español"
+      },
+      "steps": {
+        "en": "Click EN or ES at the top of any page.\nThe site remembers your choice on that phone or computer.",
+        "es": "Haga clic en EN o ES en la parte superior de cualquier página.\nEl sitio recuerda su elección en ese teléfono o computadora."
+      },
+      "tip": {
+        "en": "Messages and memories stay in the language their author wrote them in.",
+        "es": "Los mensajes y las memorias quedan en el idioma en que su autor los escribió."
+      }
+    },
+    {
+      "id": "guide-profile",
+      "audience": "everyone",
+      "title": {
+        "en": "Complete your profile",
+        "es": "Completar su perfil"
+      },
+      "steps": {
+        "en": "Click your name at the top of the page.\nFill in your country, city, languages, RITE years and a few words about yourself.\nClick {labels.saveDetails}.",
+        "es": "Haga clic en su nombre, en la parte superior de la página.\nComplete su país, ciudad, idiomas, años de RITE y unas palabras sobre usted.\nHaga clic en {labels.saveDetails}."
+      },
+      "tip": {
+        "en": "Use your real name. Coordinators need to recognize you before they let you into the message board.",
+        "es": "Use su nombre real. Los coordinadores deben reconocerlo antes de aceptarlo en el foro de mensajes."
+      }
+    },
+    {
+      "id": "guide-join-board",
+      "audience": "everyone",
+      "title": {
+        "en": "Join the message board",
+        "es": "Entrar al foro de mensajes"
+      },
+      "steps": {
+        "en": "Sign in, then open {nav.community} and choose {nav.board}.\nClick {board.ask}.\nA coordinator checks who you are and lets you in.\nAfter that, {nav.board} appears at the top of every page, with a number when there is something new.",
+        "es": "Inicie sesión, abra {nav.community} y elija {nav.board}.\nHaga clic en {board.ask}.\nUn coordinador comprueba quién es usted y le da acceso.\nDespués, {nav.board} aparece en la parte superior de cada página, con un número cuando hay algo nuevo."
+      },
+      "tip": {
+        "en": "The site can't send email, so come back in a day or two to see whether you have been let in.",
+        "es": "El sitio no puede enviar correos, así que vuelva en uno o dos días para ver si ya tiene acceso."
+      },
+      "picture": true
+    },
+    {
+      "id": "guide-use-board",
+      "audience": "everyone",
+      "title": {
+        "en": "Write on the message board",
+        "es": "Escribir en el foro de mensajes"
+      },
+      "steps": {
+        "en": "Open {nav.board} at the top of the page.\nTo begin something new, click {board.start}. To answer, open a topic and write under {board.reply}.\nClick {board.post}.\nYou can change or remove your own messages with {board.edit} and {board.delete}.\nIf a message worries you, click {board.report}. Only coordinators see your report.",
+        "es": "Abra {nav.board}, en la parte superior de la página.\nPara comenzar algo nuevo, haga clic en {board.start}. Para contestar, abra un tema y escriba en {board.reply}.\nHaga clic en {board.post}.\nPuede cambiar o borrar sus propios mensajes con {board.edit} y {board.delete}.\nSi un mensaje le preocupa, haga clic en {board.report}. Solo los coordinadores ven su reporte."
+      },
+      "tip": {
+        "en": "Only approved members can read the board. Even so, never post students' names or private details.",
+        "es": "Solo los miembros aceptados pueden leer el foro. Aun así, nunca publique nombres ni datos privados de estudiantes."
+      },
+      "picture": true
+    },
+    {
+      "id": "guide-feedback",
+      "audience": "everyone",
+      "title": {
+        "en": "Ask a question or report a problem",
+        "es": "Hacer una pregunta o informar de un problema"
+      },
+      "steps": {
+        "en": "Go to the page your question is about.\nClick {feedback.link} at the bottom of the page.\nChoose what it is and write your message.\nAdd your email if you would like a reply, then click {feedback.send}.",
+        "es": "Vaya a la página relacionada con su pregunta.\nHaga clic en {feedback.link}, al final de la página.\nElija de qué se trata y escriba su mensaje.\nAgregue su correo electrónico si desea una respuesta y haga clic en {feedback.send}."
+      },
+      "tip": {
+        "en": "You don't need an account for this.",
+        "es": "No necesita una cuenta para esto."
+      },
+      "picture": true
+    },
+    {
+      "id": "guide-share-memory",
+      "audience": "teacher",
+      "title": {
+        "en": "Share a memory and photos",
+        "es": "Compartir una memoria y fotos"
+      },
+      "steps": {
+        "en": "Sign in and click your name at the top of the page.\nFind {labels.memories} and click {sections.memoriesComposerTitle}.\nGive it a title and tell your story in your own words, in English or Spanish.\nAdd up to 3 photos if you like.\nClick {labels.memorySaveButton}. A coordinator reviews it before it appears on the {nav.community} page.",
+        "es": "Inicie sesión y haga clic en su nombre, en la parte superior de la página.\nBusque {labels.memories} y haga clic en {sections.memoriesComposerTitle}.\nPóngale un título y cuente su historia con sus propias palabras, en inglés o en español.\nAgregue hasta 3 fotos si lo desea.\nHaga clic en {labels.memorySaveButton}. Un coordinador la revisa antes de que aparezca en la página {nav.community}."
+      },
+      "tip": {
+        "en": "Approved memories are public. Only use photos of people who agreed, and don't show students' faces or names without permission from their school and parents.",
+        "es": "Las memorias aprobadas son públicas. Use solo fotos de personas que estén de acuerdo y no muestre caras ni nombres de estudiantes sin permiso de su escuela y sus padres."
+      },
+      "picture": true
+    },
+    {
+      "id": "guide-claim",
+      "audience": "teacher",
+      "title": {
+        "en": "Tell us when you took part",
+        "es": "Contarnos cuándo participó"
+      },
+      "steps": {
+        "en": "Click your name at the top of the page.\nUnder {sections.claimTitle}, click the button with the same name.\nChoose your country, your role and the year. Add another row if you took part more than once.\nIf the site suggests a profile that is yours, choose it. Then click {labels.claimSaveButton}.",
+        "es": "Haga clic en su nombre, en la parte superior de la página.\nEn {sections.claimTitle}, haga clic en el botón del mismo nombre.\nElija su país, su rol y el año. Agregue otra fila si participó más de una vez.\nSi el sitio sugiere un perfil que es el suyo, elíjalo. Luego haga clic en {labels.claimSaveButton}."
+      },
+      "tip": {
+        "en": "A coordinator reviews it. It doesn't change the public alumni list by itself.",
+        "es": "Un coordinador lo revisa. Por sí solo no cambia la lista pública de exalumnos."
+      }
+    },
+    {
+      "id": "guide-resources",
+      "audience": "teacher",
+      "title": {
+        "en": "Find classroom resources",
+        "es": "Encontrar recursos para el aula"
+      },
+      "steps": {
+        "en": "Open {nav.community} and choose {nav.resources}.\nRead the description of each one to find what fits your class.\nLooking for something else? Ask other teachers in {nav.board}.",
+        "es": "Abra {nav.community} y elija {nav.resources}.\nLea la descripción de cada uno para encontrar lo que sirva para su clase.\n¿Busca otra cosa? Pregunte a otros docentes en {nav.board}."
+      }
+    },
+    {
+      "id": "guide-alumni",
+      "audience": "teacher",
+      "title": {
+        "en": "Find other RITE alumni",
+        "es": "Encontrar a otros exalumnos de RITE"
+      },
+      "steps": {
+        "en": "Open {nav.community} and choose {nav.directory}.\nUse the filters for country and role.\nOpen a profile to see when that person took part and what they remember.",
+        "es": "Abra {nav.community} y elija {nav.directory}.\nUse los filtros de país y rol.\nAbra un perfil para ver cuándo participó esa persona y qué recuerda."
+      },
+      "tip": {
+        "en": "The list never shows email addresses. To reach someone, ask in {nav.board}.",
+        "es": "La lista nunca muestra correos electrónicos. Para contactar a alguien, pregunte en {nav.board}."
+      }
+    },
+    {
+      "id": "guide-hosting",
+      "audience": "host",
+      "title": {
+        "en": "Find out what hosting involves",
+        "es": "Saber qué implica hospedar"
+      },
+      "steps": {
+        "en": "Open {nav.participate} and read the part for host families.\nRead the questions from host families further down the page.\nOpen {nav.community} and choose {nav.stories} to see what the exchange is like for others.\nStill unsure? Click {feedback.link} at the bottom of the page and ask us.",
+        "es": "Abra {nav.participate} y lea la parte para familias anfitrionas.\nMás abajo en la página, lea las preguntas de familias anfitrionas.\nAbra {nav.community} y elija {nav.stories} para ver cómo viven otros el intercambio.\n¿Todavía tiene dudas? Haga clic en {feedback.link}, al final de la página, y pregúntenos."
+      }
+    },
+    {
+      "id": "guide-offer-hosting",
+      "audience": "host",
+      "title": {
+        "en": "Offer to host a teacher",
+        "es": "Ofrecerse para hospedar a un docente"
+      },
+      "steps": {
+        "en": "Click {feedback.link} at the bottom of the page.\nChoose {feedback.kinds.question} and tell us you are interested in hosting.\nGive your email so a coordinator can reply. Please don't put your home address in the message.",
+        "es": "Haga clic en {feedback.link}, al final de la página.\nElija {feedback.kinds.question} y díganos que le interesa hospedar.\nDé su correo electrónico para que un coordinador pueda responderle. No escriba la dirección de su casa en el mensaje."
+      },
+      "tip": {
+        "en": "Visiting teachers usually come for about four weeks, from mid-January to mid-February.",
+        "es": "Los docentes visitantes suelen venir unas cuatro semanas, de mediados de enero a mediados de febrero."
+      }
+    },
+    {
+      "id": "guide-host-memory",
+      "audience": "host",
+      "title": {
+        "en": "Share a memory of your guest",
+        "es": "Compartir una memoria de su huésped"
+      },
+      "steps": {
+        "en": "Ask your guest first whether they are happy with the story and the photos.\nSign in and click your name at the top of the page.\nFind {labels.memories} and click {sections.memoriesComposerTitle}.\nWrite your story, add up to 3 photos and click {labels.memorySaveButton}.",
+        "es": "Primero pregunte a su huésped si está de acuerdo con la historia y las fotos.\nInicie sesión y haga clic en su nombre, en la parte superior de la página.\nBusque {labels.memories} y haga clic en {sections.memoriesComposerTitle}.\nEscriba su historia, agregue hasta 3 fotos y haga clic en {labels.memorySaveButton}."
+      },
+      "tip": {
+        "en": "Leave out your address, children's names and anything that shows where you live.",
+        "es": "No incluya su dirección, nombres de niños ni nada que muestre dónde vive."
+      }
+    },
+    {
+      "id": "guide-present",
+      "audience": "leader",
+      "title": {
+        "en": "Show RITE to your club or school",
+        "es": "Presentar RITE a su club o escuela"
+      },
+      "steps": {
+        "en": "Start on the home page for a one-minute introduction.\nOpen {nav.about} and choose {nav.impact} for the numbers. Each one shows the date it was reported.\nChoose {nav.history} for the story since 1996.\nFinish with {nav.stories} under {nav.community}, then show how to {labels.register}.",
+        "es": "Comience en la página de inicio para una introducción de un minuto.\nAbra {nav.about} y elija {nav.impact} para ver las cifras. Cada una muestra la fecha en que se informó.\nElija {nav.history} para la historia desde 1996.\nTermine con {nav.stories}, en {nav.community}, y muestre cómo hacer clic en {labels.register}."
+      },
+      "tip": {
+        "en": "There is a ready-made slide deck too. Ask a coordinator for it.",
+        "es": "También hay una presentación ya preparada. Pídala a un coordinador."
+      }
+    },
+    {
+      "id": "guide-refer",
+      "audience": "leader",
+      "title": {
+        "en": "Suggest a teacher or host family",
+        "es": "Proponer a un docente o una familia anfitriona"
+      },
+      "steps": {
+        "en": "Send them the {nav.participate} page, which explains each way to take part.\nAsk them to write to us with {feedback.link} at the bottom of any page.\nIf you write to us yourself, ask the person before you give us their name or email.",
+        "es": "Envíeles la página {nav.participate}, que explica cada forma de participar.\nPídales que nos escriban con {feedback.link}, al final de cualquier página.\nSi nos escribe usted, pida permiso a la persona antes de darnos su nombre o correo electrónico."
+      }
+    },
+    {
+      "id": "guide-schools",
+      "audience": "leader",
+      "title": {
+        "en": "See the partner schools and clubs",
+        "es": "Ver las escuelas y los clubes asociados"
+      },
+      "steps": {
+        "en": "Open {nav.participate} and choose {nav.schools}.\nOpen your school or club and check that its details are right.\nIf something is out of date, tell us with {feedback.link} at the bottom of that page.",
+        "es": "Abra {nav.participate} y elija {nav.schools}.\nAbra su escuela o club y compruebe que los datos sean correctos.\nSi algo está desactualizado, avísenos con {feedback.link}, al final de esa página."
+      }
+    },
+    {
+      "id": "guide-edit",
+      "audience": "editor",
+      "title": {
+        "en": "Suggest a change to the site",
+        "es": "Proponer un cambio en el sitio"
+      },
+      "steps": {
+        "en": "Click {cms.navLink} at the top of the page.\nChoose the kind of content, or use the search box to find some words from the page.\nClick {cms.edit}. English and Spanish are side by side.\nMake your change and click {cms.sendForReview}. A coordinator publishes it.",
+        "es": "Haga clic en {cms.navLink}, en la parte superior de la página.\nElija el tipo de contenido o use el buscador para encontrar palabras de la página.\nHaga clic en {cms.edit}. El inglés y el español aparecen uno al lado del otro.\nHaga su cambio y haga clic en {cms.sendForReview}. Un coordinador lo publica."
+      },
+      "tip": {
+        "en": "In this guide, words in {braces} are the names of buttons. Leave them as they are, and the site fills in the right name.",
+        "es": "En esta guía, las palabras entre {llaves} son nombres de botones. Déjelas como están y el sitio pone el nombre correcto."
+      },
+      "picture": true
+    },
+    {
+      "id": "guide-check-spanish",
+      "audience": "editor",
+      "title": {
+        "en": "Check the Spanish",
+        "es": "Revisar el español"
+      },
+      "steps": {
+        "en": "In {cms.navLink}, choose a kind of content and tick the box to show only Spanish that isn't checked yet.\nIf the Spanish is right, click {cms.spanishIsRight}.\nIf it isn't, click {cms.edit}, correct it, tick the box that says you checked it, and click {cms.sendForReview}.",
+        "es": "En {cms.navLink}, elija un tipo de contenido y marque la casilla para mostrar solo el español que falta revisar.\nSi el español está bien, haga clic en {cms.spanishIsRight}.\nSi no, haga clic en {cms.edit}, corríjalo, marque la casilla que indica que lo revisó y haga clic en {cms.sendForReview}."
+      },
+      "tip": {
+        "en": "If someone changes the text later, it goes back on the list by itself.",
+        "es": "Si alguien cambia el texto después, vuelve a la lista automáticamente."
+      }
+    },
+    {
+      "id": "guide-my-changes",
+      "audience": "editor",
+      "title": {
+        "en": "Follow or take back your change",
+        "es": "Seguir o retirar su cambio"
+      },
+      "steps": {
+        "en": "In {cms.navLink}, open {cms.views.waiting} to see what hasn't been decided.\nTo change your mind, click {cms.withdraw}.\nOpen {cms.views.history} to see what was published, or why something was rejected.",
+        "es": "En {cms.navLink}, abra {cms.views.waiting} para ver lo que falta decidir.\nSi cambia de opinión, haga clic en {cms.withdraw}.\nAbra {cms.views.history} para ver qué se publicó o por qué se rechazó algo."
+      }
+    },
+    {
+      "id": "guide-weekly",
+      "audience": "coordinator",
+      "title": {
+        "en": "Your weekly checklist",
+        "es": "Su lista semanal"
+      },
+      "steps": {
+        "en": "{feedback.inboxLink}: answer new questions and mark them {feedback.statuses.done}.\n{labels.coordinatorNavLink}: let in people who asked to join the board, and review claims and memories.\n{nav.board}: read new messages and decide on reported ones.\n{cms.navLink}: publish or reject changes under {cms.views.waiting}.\nOnce a month, ask whoever looks after the server to confirm there is a recent backup.",
+        "es": "{feedback.inboxLink}: responda las preguntas nuevas y márquelas como {feedback.statuses.done}.\n{labels.coordinatorNavLink}: acepte a quienes pidieron acceso al foro y revise reclamos y memorias.\n{nav.board}: lea los mensajes nuevos y decida sobre los reportados.\n{cms.navLink}: publique o rechace los cambios en {cms.views.waiting}.\nUna vez al mes, pida a quien administra el servidor que confirme que hay una copia de seguridad reciente."
+      },
+      "tip": {
+        "en": "The site can't send email, so nothing reaches you unless you visit. Agree who checks on which days.",
+        "es": "El sitio no puede enviar correos, así que no se enterará de nada si no lo visita. Acuerden quién revisa y qué días."
+      }
+    },
+    {
+      "id": "guide-let-in",
+      "audience": "coordinator",
+      "title": {
+        "en": "Let someone into the message board",
+        "es": "Aceptar a alguien en el foro de mensajes"
+      },
+      "steps": {
+        "en": "Click {labels.coordinatorNavLink}. People who asked are marked {board.badgeAsked}.\nCheck the name and email address. Anyone can register under any name, so if you aren't sure, contact the person another way.\nClick {board.letIn}, or {board.decline}.\nTo remove someone later, click {board.takeOut}. Their earlier messages stay.",
+        "es": "Haga clic en {labels.coordinatorNavLink}. Quienes pidieron acceso tienen la marca {board.badgeAsked}.\nCompruebe el nombre y el correo electrónico. Cualquiera puede registrarse con cualquier nombre; si tiene dudas, comuníquese con la persona por otro medio.\nHaga clic en {board.letIn} o en {board.decline}.\nPara quitar a alguien después, haga clic en {board.takeOut}. Sus mensajes anteriores se conservan."
+      },
+      "picture": true
+    },
+    {
+      "id": "guide-review",
+      "audience": "coordinator",
+      "title": {
+        "en": "Review memories and claims",
+        "es": "Revisar memorias y reclamos"
+      },
+      "steps": {
+        "en": "Click {labels.coordinatorNavLink} and go down to {sections.reviewQueueTitle}.\nRead the story and open every photo in full size.\nLook for students' faces or names, addresses, and anything a person might not want public.\nClick {labels.approveButton}, or {labels.rejectButton} and give a kind reason. The member sees it and can try again.",
+        "es": "Haga clic en {labels.coordinatorNavLink} y baje hasta {sections.reviewQueueTitle}.\nLea la historia y abra cada foto en tamaño completo.\nBusque caras o nombres de estudiantes, direcciones y cualquier cosa que alguien no quiera hacer pública.\nHaga clic en {labels.approveButton}, o en {labels.rejectButton} y dé un motivo amable. El miembro lo ve y puede intentarlo de nuevo."
+      },
+      "tip": {
+        "en": "An approved memory is public at once. If you aren't sure about permission, ask first.",
+        "es": "Una memoria aprobada es pública de inmediato. Si no está seguro del permiso, pregunte primero."
+      },
+      "picture": true
+    },
+    {
+      "id": "guide-publish",
+      "audience": "coordinator",
+      "title": {
+        "en": "Publish a change, or undo one",
+        "es": "Publicar un cambio o deshacerlo"
+      },
+      "steps": {
+        "en": "Click {cms.navLink} and open {cms.views.waiting}.\nCompare the text before and after.\nClick {cms.publish}, or {cms.reject} and say why.\nMade a mistake? Open {cms.views.history} and click {cms.undo}.\nYou can also edit something yourself and click {cms.publishNow}.",
+        "es": "Haga clic en {cms.navLink} y abra {cms.views.waiting}.\nCompare el texto de antes y el de después.\nHaga clic en {cms.publish}, o en {cms.reject} y explique por qué.\n¿Se equivocó? Abra {cms.views.history} y haga clic en {cms.undo}.\nTambién puede editar algo usted mismo y hacer clic en {cms.publishNow}."
+      },
+      "picture": true
+    },
+    {
+      "id": "guide-reports",
+      "audience": "coordinator",
+      "title": {
+        "en": "Handle a reported message",
+        "es": "Atender un mensaje reportado"
+      },
+      "steps": {
+        "en": "Open {nav.board}. Reported messages are at the top, as they were when someone reported them.\nRead the reason, and open the topic to see the whole conversation.\nClick {board.remove} to hide the message, or {board.keep} if it is fine.\nIf a child may be at risk, contact the school and the Rotary club's youth protection officer right away.",
+        "es": "Abra {nav.board}. Los mensajes reportados están arriba, tal como eran cuando alguien los reportó.\nLea el motivo y abra el tema para ver toda la conversación.\nHaga clic en {board.remove} para ocultar el mensaje, o en {board.keep} si está bien.\nSi un niño puede estar en riesgo, comuníquese de inmediato con la escuela y con el responsable de protección de la juventud del club rotario."
+      },
+      "tip": {
+        "en": "Removing the first message of a topic hides the whole topic. {board.restore} brings it back.",
+        "es": "Quitar el primer mensaje de un tema oculta todo el tema. {board.restore} lo recupera."
+      }
+    },
+    {
+      "id": "guide-inbox",
+      "audience": "coordinator",
+      "title": {
+        "en": "Answer feedback",
+        "es": "Responder a los comentarios"
+      },
+      "steps": {
+        "en": "Click {feedback.inboxLink} at the top of the page.\nIf the person gave an email, click {feedback.reply}. It opens your own email program.\nSet the status to {feedback.statuses.inprogress} or {feedback.statuses.done}, so other coordinators know.\nFor a fault in the site, click {feedback.createIssue}. That page is public, so remove names and private details first.\nClick {feedback.delete} for spam, or when a message is no longer needed.",
+        "es": "Haga clic en {feedback.inboxLink}, en la parte superior de la página.\nSi la persona dio su correo electrónico, haga clic en {feedback.reply}. Se abre su propio programa de correo.\nCambie el estado a {feedback.statuses.inprogress} o {feedback.statuses.done}, para que los demás coordinadores lo sepan.\nSi es una falla del sitio, haga clic en {feedback.createIssue}. Esa página es pública, así que primero quite nombres y datos privados.\nHaga clic en {feedback.delete} si es correo basura o cuando el mensaje ya no haga falta."
+      },
+      "picture": true
+    },
+    {
+      "id": "guide-roles",
+      "audience": "coordinator",
+      "title": {
+        "en": "Give someone a role, or stop an account",
+        "es": "Dar un rol a alguien o detener una cuenta"
+      },
+      "steps": {
+        "en": "Ask the person to register first.\nClick {labels.coordinatorNavLink} and find their email.\nClick {cms.makeEditor} for someone who will improve the text or check the Spanish.\nClick {labels.deactivateButton} to stop an account. Nothing is deleted, and {labels.reactivateButton} brings it back.",
+        "es": "Pida a la persona que primero se registre.\nHaga clic en {labels.coordinatorNavLink} y busque su correo electrónico.\nHaga clic en {cms.makeEditor} para quien vaya a mejorar los textos o revisar el español.\nHaga clic en {labels.deactivateButton} para detener una cuenta. No se borra nada, y {labels.reactivateButton} la recupera."
+      },
+      "tip": {
+        "en": "New coordinators and new passwords can only be set by whoever looks after the server.",
+        "es": "Solo quien administra el servidor puede nombrar coordinadores nuevos o poner contraseñas nuevas."
+      }
+    }
+  ]
+}

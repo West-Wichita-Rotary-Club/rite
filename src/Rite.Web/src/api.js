@@ -41,6 +41,7 @@ export const api = {
   getFaq: () => getJson("/api/faq"),
   getImpact: () => getJson("/api/impact"),
   getProgramCycle: () => getJson("/api/program-cycle"),
+  getGuide: () => getJson("/api/guide"),
   getSchools: () => getJson("/api/schools"),
   getCommunityMemories: () => getJson("/api/community/memories"),
   getSiteText: () => getJson("/api/site-text"),
