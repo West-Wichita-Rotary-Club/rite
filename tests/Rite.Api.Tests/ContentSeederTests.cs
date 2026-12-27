@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Rite.Api.Accounts;
 using Rite.Api.Data;
 using Xunit;
 
@@ -70,22 +71,58 @@ public class ContentSeederTests : IDisposable
         Assert.Equal("Rotary Club of West Wichita", schools[3].GetProperty("name").GetString());
     }
 
+    // An older version's faq: 1 as shipped then, 2 edited on the site, 3 waiting for review,
+    // 4 with only a rejected change, 5 deleted on the site, "ours" added on the site
     [Fact]
-    public async Task SeedAsync_keeps_content_that_was_edited_on_the_site()
+    public async Task SeedAsync_refreshes_only_the_items_nobody_edited_on_the_site()
     {
         using (var db = CreateContext())
         {
             await ContentSeeder.SeedAsync(db, _contentDirectory);
-            (await db.ContentDocuments.FindAsync("faq"))!.Json = """{"faqs":[]}""";
+            (await db.ContentDocuments.FindAsync("faq"))!.Json = """
+                {"modelVersion":"old","faqs":[{"id":"faq-2","answer":"theirs"},{"id":"faq-1","answer":"old"},
+                {"id":"faq-3","answer":"old"},{"id":"faq-4","answer":"old"},{"id":"ours","answer":"added"}]}
+                """;
+            db.ContentChanges.AddRange(
+                Change("faq-2", ReviewStatus.Approved), Change("faq-3", ReviewStatus.Pending),
+                Change("faq-4", ReviewStatus.Rejected), Change("faq-5", ReviewStatus.Approved), Change("ours", ReviewStatus.Approved));
             await db.SaveChangesAsync();
         }
 
-        using var restarted = CreateContext();
-        await ContentSeeder.SeedAsync(restarted, _contentDirectory);
+        using var updated = CreateContext();
+        await ContentSeeder.SeedAsync(updated, _contentDirectory);
 
-        Assert.Equal(ExpectedSurfaces.Length, await restarted.ContentDocuments.CountAsync());
-        Assert.Equal("""{"faqs":[]}""", (await restarted.ContentDocuments.FindAsync("faq"))!.Json);
+        var faq = JsonDocument.Parse((await updated.ContentDocuments.FindAsync("faq"))!.Json).RootElement;
+        var shipped = JsonDocument.Parse(File.ReadAllText(Path.Combine(_contentDirectory, "faq.json"))).RootElement;
+        var items = faq.GetProperty("faqs").EnumerateArray().ToDictionary(f => f.GetProperty("id").GetString()!);
+        var source = shipped.GetProperty("faqs").EnumerateArray().ToDictionary(f => f.GetProperty("id").GetString()!);
+
+        Assert.Equal(["faq-2", "faq-1", "faq-3", "faq-4", "ours", "faq-6"], items.Keys.Take(6));
+        Assert.Equal("theirs", items["faq-2"].GetProperty("answer").GetString());
+        Assert.Equal("old", items["faq-3"].GetProperty("answer").GetString());
+        Assert.True(JsonElement.DeepEquals(source["faq-1"], items["faq-1"]));
+        Assert.True(JsonElement.DeepEquals(source["faq-4"], items["faq-4"]));
+        Assert.False(items.ContainsKey("faq-5"));
+        Assert.Equal(source.Count, items.Count);
+        Assert.Equal(shipped.GetProperty("modelVersion").GetString(), faq.GetProperty("modelVersion").GetString());
     }
+
+    [Fact]
+    public async Task SeedAsync_does_not_touch_content_that_is_up_to_date()
+    {
+        using var db = CreateContext();
+        await ContentSeeder.SeedAsync(db, _contentDirectory);
+        var before = await db.ContentDocuments.AsNoTracking().ToDictionaryAsync(d => d.Surface, d => d.UpdatedAt);
+
+        await ContentSeeder.SeedAsync(db, _contentDirectory);
+
+        Assert.Equal(before, await db.ContentDocuments.AsNoTracking().ToDictionaryAsync(d => d.Surface, d => d.UpdatedAt));
+    }
+
+    private static ContentChange Change(string itemId, ReviewStatus status) => new()
+    {
+        Id = Guid.NewGuid(), Surface = "faq", ItemId = itemId, Status = status, AuthorName = "Eva", CreatedAt = DateTimeOffset.UtcNow
+    };
 
     // The tables as version r2 created them on the live server
     [Fact]

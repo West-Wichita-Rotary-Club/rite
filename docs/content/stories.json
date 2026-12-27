@@ -2,7 +2,7 @@
   "modelVersion": "2026-07-21",
   "modelNotes": {
     "en": "Static preview story archive content. audiences marks which audience landing views (alumni, active, recruiting) surface each story; an item with no audiences tag is treated as recruiting-visible by default. Stories s1-s3 from the 2026-07-18 version were retired as unsourced invented content during feature 0004's content audit; s4 was rewritten with verified facts; s5-s7 are new, sourced from the RITE research package. Spanish translations are model-drafted and unreviewed.",
-    "es": "Contenido estatico del archivo de historias de la vista previa. audiences indica en que vistas de audiencia (alumni, active, recruiting) aparece cada historia; un elemento sin la etiqueta audiences se trata como visible solo para recruiting por defecto. Las historias s1-s3 de la version 2026-07-18 se retiraron por ser contenido inventado sin fuente; s4 se reescribio con hechos verificados; s5-s7 son nuevas, basadas en el paquete de investigacion de RITE. Las traducciones al espanol son generadas por modelo y no revisadas."
+    "es": "Contenido estático del archivo de historias de la vista previa. audiences indica en qué vistas de audiencia (alumni, active, recruiting) aparece cada historia; un elemento sin la etiqueta audiences se trata como visible solo para recruiting por defecto. Las historias s1-s3 de la versión 2026-07-18 se retiraron por ser contenido inventado sin fuente; s4 se reescribió con hechos verificados; s5-s7 son nuevas, basadas en el paquete de investigación de RITE. Las traducciones al español son generadas por modelo y no revisadas."
   },
   "stories": [
     {
@@ -14,7 +14,7 @@
       "title": { "en": "A Rotary partnership begins", "es": "Comienza una alianza rotaria" },
       "excerpt": {
         "en": "Ralph and Armida Hight founded RITE as a joint project of the Rotary Club of West Wichita and the Rotary Club of West Sedgwick County-Sunrise, connecting one classroom exchange with three decades of teachers.",
-        "es": "Ralph y Armida Hight fundaron RITE como un proyecto conjunto del Club Rotario de West Wichita y el Club Rotario de West Sedgwick County-Sunrise, conectando un intercambio de aula con tres decadas de docentes."
+        "es": "Ralph y Armida Hight fundaron RITE como un proyecto conjunto del Club Rotario de West Wichita y el Club Rotario de West Sedgwick County-Sunrise, conectando un intercambio de aula con tres décadas de docentes."
       },
       "author": "RITE Archive",
       "role": { "en": "Program history", "es": "Historia del programa" },
@@ -26,15 +26,15 @@
       "id": "s5",
       "country": "usa",
       "band": "azure",
-      "tag": { "en": "Outbound teacher story", "es": "Historia de docente de envio" },
+      "tag": { "en": "Outbound teacher story", "es": "Historia de docente de envío" },
       "year": "2025",
       "title": { "en": "Preserving seminar continuity in David", "es": "Preservando la continuidad del seminario en David" },
       "excerpt": {
         "en": "Katie Brinkman, a Wichita Spanish teacher and returning RITE participant, helped preserve seminar continuity in David and strengthen her own Spanish proficiency while supporting teachers after the formal program ended.",
-        "es": "Katie Brinkman, docente de espanol de Wichita y participante recurrente de RITE, ayudo a preservar la continuidad del seminario en David y fortalecer su propio dominio del espanol, apoyando a los docentes despues de terminado el programa formal."
+        "es": "Katie Brinkman, docente de español de Wichita y participante recurrente de RITE, ayudó a preservar la continuidad del seminario en David y fortalecer su propio dominio del español, apoyando a los docentes después de terminado el programa formal."
       },
       "author": "Katie Brinkman",
-      "role": { "en": "Outbound teacher, Wichita", "es": "Docente de envio, Wichita" },
+      "role": { "en": "Outbound teacher, Wichita", "es": "Docente de envío, Wichita" },
       "audiences": ["alumni", "recruiting"],
       "claimStatus": "verified_official",
       "lastVerified": "2026-07-21"
@@ -43,15 +43,15 @@
       "id": "s6",
       "country": "usa",
       "band": "turquoise",
-      "tag": { "en": "Outbound teacher story", "es": "Historia de docente de envio" },
+      "tag": { "en": "Outbound teacher story", "es": "Historia de docente de envío" },
       "year": "2025",
-      "title": { "en": "Expanding a teaching toolbox in David and the Comarca", "es": "Ampliando un repertorio de ensenanza en David y la Comarca" },
+      "title": { "en": "Expanding a teaching toolbox in David and the Comarca", "es": "Ampliando un repertorio de enseñanza en David y la Comarca" },
       "excerpt": {
         "en": "Gaby Amparan, a Wichita English teacher and fluent Spanish speaker, led seminar work with teachers in David and the Comarca, expanding her own teaching toolbox and inspiring students and educators beyond her home school.",
-        "es": "Gaby Amparan, docente de ingles de Wichita y hablante fluida de espanol, dirigio el trabajo del seminario con docentes de David y la Comarca, ampliando su propio repertorio de ensenanza e inspirando a estudiantes y educadores mas alla de su escuela."
+        "es": "Gaby Amparan, docente de inglés de Wichita y hablante fluida de español, dirigió el trabajo del seminario con docentes de David y la Comarca, ampliando su propio repertorio de enseñanza e inspirando a estudiantes y educadores más allá de su escuela."
       },
       "author": "Gaby Amparan",
-      "role": { "en": "Outbound teacher, Wichita", "es": "Docente de envio, Wichita" },
+      "role": { "en": "Outbound teacher, Wichita", "es": "Docente de envío, Wichita" },
       "audiences": ["alumni", "recruiting"],
       "claimStatus": "verified_official",
       "lastVerified": "2026-07-21"
@@ -60,15 +60,15 @@
       "id": "s7",
       "country": "panama",
       "band": "gold",
-      "tag": { "en": "Inbound cohort", "es": "Cohorte de recepcion" },
+      "tag": { "en": "Inbound cohort", "es": "Cohorte de recepción" },
       "year": "2026",
-      "title": { "en": "Four teachers, one cohort, two countries", "es": "Cuatro docentes, una cohorte, dos paises" },
+      "title": { "en": "Four teachers, one cohort, two countries", "es": "Cuatro docentes, una cohorte, dos países" },
       "excerpt": {
         "en": "Lourdes Rodriguez and Marianne Lopez from Panama, and Leticia Torielli and Mauro Coletti from Argentina, arrived in Wichita as a team, learning, growing, and building relationships together with host families, Wichita teachers, and program leaders.",
-        "es": "Lourdes Rodriguez y Marianne Lopez, de Panama, y Leticia Torielli y Mauro Coletti, de Argentina, llegaron a Wichita como un equipo, aprendiendo, creciendo y construyendo relaciones junto a familias anfitrionas, docentes de Wichita y lideres del programa."
+        "es": "Lourdes Rodriguez y Marianne Lopez, de Panamá, y Leticia Torielli y Mauro Coletti, de Argentina, llegaron a Wichita como un equipo, aprendiendo, creciendo y construyendo relaciones junto a familias anfitrionas, docentes de Wichita y líderes del programa."
       },
       "author": "RITE Archive",
-      "role": { "en": "2026 inbound cohort", "es": "Cohorte de recepcion 2026" },
+      "role": { "en": "2026 inbound cohort", "es": "Cohorte de recepción 2026" },
       "audiences": ["alumni", "recruiting"],
       "claimStatus": "verified_official",
       "lastVerified": "2026-07-21"
