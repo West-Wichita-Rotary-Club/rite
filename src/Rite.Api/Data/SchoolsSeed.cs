@@ -19,10 +19,10 @@ internal static class SchoolsSeed
                 "Escuela anfitriona para ESL, asambleas culturales y correspondencia.")),
         new("instituto-panamericano", "school", "turquoise", "Instituto Panamericano", "Panama City, Panama", "2006", "9",
             new("Long-standing partner sending bilingual educators to Wichita.",
-                "Socio de larga data que envia docentes bilingues a Wichita.")),
+                "Socio de larga data que envía docentes bilingües a Wichita.")),
         new("escuela-normal-mendoza", "school", "cranberry", "Escuela Normal Superior de Mendoza", "Mendoza, Argentina", "2009", "8",
             new("Teacher-training institution represented in Argentina's RITE cohorts.",
-                "Institucion de formacion docente representada en cohortes argentinas.")),
+                "Institución de formación docente representada en cohortes argentinas.")),
         new("rotary-west-wichita", "club", "gold", "Rotary Club of West Wichita", "Wichita, Kansas", "1996", "30+",
             new("Founding club stewarding host families, travel support, and this archive.",
                 "Club fundador que custodia familias anfitrionas, viajes y este archivo."))

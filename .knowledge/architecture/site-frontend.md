@@ -86,9 +86,10 @@ of training modules and scheduling tools that don't exist. `docs/content/` remai
 source and must stay even when the preview is no longer published.
 
 **2026-12-26: content is edited on the site, and the database owns it.** `docs/content/*.json` and
-the wording in `src/Rite.Web/src/i18n.jsx` are now only the starting point: `ContentSeeder` fills a
-surface once and never overwrites it, so changing those files does not change a site that is already
-running. The `/edit` page (`src/pages/ContentEditor.jsx`) covers every content surface plus page
+the wording in `src/Rite.Web/src/i18n.jsx` are now only the starting point. When a new version
+starts, `ContentSeeder` takes the files' version of every item that nobody has edited on the site,
+adds new items, and leaves alone every item with a published or waiting change. So a correction in
+the files reaches a running site, and never replaces someone's edit. The `/edit` page (`src/pages/ContentEditor.jsx`) covers every content surface plus page
 text; `src/Rite.Api/Cms/ContentSchema.cs` lists what can be edited, and the page builds its forms
 from it. Page text changed on the site is stored as the `site-text` surface and replaces the
 built-in wording by id, so renaming an i18n key drops an edit made to it.

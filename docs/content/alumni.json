@@ -2,7 +2,7 @@
   "modelVersion": "2026-07-18",
   "modelNotes": {
     "en": "This static file models approved public-preview alumni and community profile content, not authenticated site-member accounts. Sensitive fields are excluded. Participation is modeled as one or more role/years records per person so a role can differ across years.",
-    "es": "Este archivo estatico modela contenido aprobado para vista previa publica de perfiles de exalumnos y comunidad, no cuentas autenticadas del sitio. Los campos sensibles se excluyen. La participacion se modela como uno o mas registros de rol/anos por persona para que el rol pueda variar entre anos."
+    "es": "Este archivo estático modela contenido aprobado para vista previa pública de perfiles de exalumnos y comunidad, no cuentas autenticadas del sitio. Los campos sensibles se excluyen. La participación se modela como uno o más registros de rol/años por persona para que el rol pueda variar entre años."
   },
   "countries": {
     "usa": {
@@ -14,7 +14,7 @@
     "panama": {
       "label": {
         "en": "Panama",
-        "es": "Panama"
+        "es": "Panamá"
       }
     },
     "argentina": {
@@ -28,11 +28,11 @@
     "leader": {
       "label": {
         "en": "Leaders",
-        "es": "Lideres"
+        "es": "Líderes"
       },
       "summary": {
         "en": "Program founders, coordinators, and Rotary leaders who preserve relationships across years.",
-        "es": "Fundadores, coordinadores y lideres rotarios que preservan relaciones durante anos."
+        "es": "Fundadores, coordinadores y líderes rotarios que preservan relaciones durante años."
       }
     },
     "host": {
@@ -161,7 +161,7 @@
       },
       "summary": {
         "en": "English teacher and Rotary Ambassador from Baradero with experience across age levels, interested in teaching methodologies, cultural exchange, and promoting peace through RITE.",
-        "es": "Docente de ingles y embajadora rotaria de Baradero con experiencia en varios niveles, interesada en metodologias de ensenanza, intercambio cultural y promocion de la paz mediante RITE."
+        "es": "Docente de inglés y embajadora rotaria de Baradero con experiencia en varios niveles, interesada en metodologías de enseñanza, intercambio cultural y promoción de la paz mediante RITE."
       },
       "memories": [],
       "pictures": [
@@ -170,7 +170,7 @@
           "year": 2025,
           "caption": {
             "en": "2025 RITE teacher welcome group photo in Wichita. All visible adults approved public preview use; full names for every person are pending.",
-            "es": "Foto grupal de bienvenida de docentes RITE 2025 en Wichita. Todos los adultos visibles aprobaron su uso en la vista previa publica; faltan los nombres completos de todas las personas."
+            "es": "Foto grupal de bienvenida de docentes RITE 2025 en Wichita. Todos los adultos visibles aprobaron su uso en la vista previa pública; faltan los nombres completos de todas las personas."
           },
           "approval": {
             "status": "approved-for-public-preview",
@@ -185,7 +185,7 @@
           "year": 2025,
           "caption": {
             "en": "2025 RITE welcome photo. All visible adults approved public preview use; full names for every person are pending.",
-            "es": "Foto de bienvenida RITE 2025. Todos los adultos visibles aprobaron su uso en la vista previa publica; faltan los nombres completos de todas las personas."
+            "es": "Foto de bienvenida RITE 2025. Todos los adultos visibles aprobaron su uso en la vista previa pública; faltan los nombres completos de todas las personas."
           },
           "approval": {
             "status": "approved-for-public-preview",
@@ -223,11 +223,11 @@
       ],
       "place": {
         "en": "Junin, Buenos Aires, Argentina",
-        "es": "Junin, Buenos Aires, Argentina"
+        "es": "Junín, Buenos Aires, Argentina"
       },
       "summary": {
         "en": "English teacher sponsored by the Rotary Club of Junin, with primary through university teaching experience and CLIL co-teaching experience.",
-        "es": "Docente de ingles auspiciada por el Rotary Club de Junin, con experiencia desde primaria hasta universidad y trabajo de coensenanza CLIL."
+        "es": "Docente de inglés auspiciada por el Rotary Club de Junín, con experiencia desde primaria hasta universidad y trabajo de coenseñanza CLIL."
       },
       "memories": [],
       "pictures": [
@@ -236,7 +236,7 @@
           "year": 2025,
           "caption": {
             "en": "2025 RITE teacher welcome group photo in Wichita. All visible adults approved public preview use; full names for every person are pending.",
-            "es": "Foto grupal de bienvenida de docentes RITE 2025 en Wichita. Todos los adultos visibles aprobaron su uso en la vista previa publica; faltan los nombres completos de todas las personas."
+            "es": "Foto grupal de bienvenida de docentes RITE 2025 en Wichita. Todos los adultos visibles aprobaron su uso en la vista previa pública; faltan los nombres completos de todas las personas."
           },
           "approval": {
             "status": "approved-for-public-preview",
@@ -251,7 +251,7 @@
           "year": 2025,
           "caption": {
             "en": "2025 RITE welcome photo. All visible adults approved public preview use; full names for every person are pending.",
-            "es": "Foto de bienvenida RITE 2025. Todos los adultos visibles aprobaron su uso en la vista previa publica; faltan los nombres completos de todas las personas."
+            "es": "Foto de bienvenida RITE 2025. Todos los adultos visibles aprobaron su uso en la vista previa pública; faltan los nombres completos de todas las personas."
           },
           "approval": {
             "status": "approved-for-public-preview",
@@ -289,11 +289,11 @@
       ],
       "place": {
         "en": "David, Chiriqui, Panama",
-        "es": "David, Chiriqui, Panama"
+        "es": "David, Chiriquí, Panamá"
       },
       "summary": {
         "en": "English as a Second Language educator from David with more than 15 years of experience and training in teacher development programs.",
-        "es": "Educador de ingles como segundo idioma de David, con mas de 15 anos de experiencia y formacion en programas de desarrollo docente."
+        "es": "Educador de inglés como segundo idioma de David, con más de 15 años de experiencia y formación en programas de desarrollo docente."
       },
       "memories": [],
       "pictures": [
@@ -302,7 +302,7 @@
           "year": 2025,
           "caption": {
             "en": "2025 RITE teacher welcome group photo in Wichita. All visible adults approved public preview use; full names for every person are pending.",
-            "es": "Foto grupal de bienvenida de docentes RITE 2025 en Wichita. Todos los adultos visibles aprobaron su uso en la vista previa publica; faltan los nombres completos de todas las personas."
+            "es": "Foto grupal de bienvenida de docentes RITE 2025 en Wichita. Todos los adultos visibles aprobaron su uso en la vista previa pública; faltan los nombres completos de todas las personas."
           },
           "approval": {
             "status": "approved-for-public-preview",
@@ -317,7 +317,7 @@
           "year": 2025,
           "caption": {
             "en": "2025 RITE welcome photo. All visible adults approved public preview use; full names for every person are pending.",
-            "es": "Foto de bienvenida RITE 2025. Todos los adultos visibles aprobaron su uso en la vista previa publica; faltan los nombres completos de todas las personas."
+            "es": "Foto de bienvenida RITE 2025. Todos los adultos visibles aprobaron su uso en la vista previa pública; faltan los nombres completos de todas las personas."
           },
           "approval": {
             "status": "approved-for-public-preview",
@@ -355,11 +355,11 @@
       ],
       "place": {
         "en": "Dolega, Chiriqui, Panama",
-        "es": "Dolega, Chiriqui, Panama"
+        "es": "Dolega, Chiriquí, Panamá"
       },
       "summary": {
         "en": "English teacher from the David area with 24 years of elementary teaching experience and a focus on professional growth through cultural exchange.",
-        "es": "Docente de ingles del area de David con 24 anos de experiencia en primaria y enfoque en crecimiento profesional mediante intercambio cultural."
+        "es": "Docente de inglés del área de David con 24 años de experiencia en primaria y enfoque en crecimiento profesional mediante intercambio cultural."
       },
       "memories": [],
       "pictures": [
@@ -368,7 +368,7 @@
           "year": 2025,
           "caption": {
             "en": "2025 RITE teacher welcome group photo in Wichita. All visible adults approved public preview use; full names for every person are pending.",
-            "es": "Foto grupal de bienvenida de docentes RITE 2025 en Wichita. Todos los adultos visibles aprobaron su uso en la vista previa publica; faltan los nombres completos de todas las personas."
+            "es": "Foto grupal de bienvenida de docentes RITE 2025 en Wichita. Todos los adultos visibles aprobaron su uso en la vista previa pública; faltan los nombres completos de todas las personas."
           },
           "approval": {
             "status": "approved-for-public-preview",
@@ -383,7 +383,7 @@
           "year": 2025,
           "caption": {
             "en": "2025 RITE welcome photo. All visible adults approved public preview use; full names for every person are pending.",
-            "es": "Foto de bienvenida RITE 2025. Todos los adultos visibles aprobaron su uso en la vista previa publica; faltan los nombres completos de todas las personas."
+            "es": "Foto de bienvenida RITE 2025. Todos los adultos visibles aprobaron su uso en la vista previa pública; faltan los nombres completos de todas las personas."
           },
           "approval": {
             "status": "approved-for-public-preview",
@@ -421,11 +421,11 @@
       ],
       "place": {
         "en": "David, Chiriqui, Panama",
-        "es": "David, Chiriqui, Panama"
+        "es": "David, Chiriquí, Panamá"
       },
       "summary": {
         "en": "2024 RITE teacher participant from David, Chiriqui, Panama.",
-        "es": "Docente participante de RITE 2024 de David, Chiriqui, Panama."
+        "es": "Docente participante de RITE 2024 de David, Chiriquí, Panamá."
       },
       "memories": [],
       "pictures": [],
@@ -456,11 +456,11 @@
       ],
       "place": {
         "en": "David, Chiriqui, Panama",
-        "es": "David, Chiriqui, Panama"
+        "es": "David, Chiriquí, Panamá"
       },
       "summary": {
         "en": "2024 RITE teacher participant from David, Chiriqui, Panama.",
-        "es": "Docente participante de RITE 2024 de David, Chiriqui, Panama."
+        "es": "Docente participante de RITE 2024 de David, Chiriquí, Panamá."
       },
       "memories": [],
       "pictures": [],
@@ -561,7 +561,7 @@
       ],
       "place": {
         "en": "David, Chiriqui, Panama",
-        "es": "David, Chiriqui, Panama"
+        "es": "David, Chiriquí, Panamá"
       },
       "summary": {
         "en": "2026 RITE teacher participant from David who enjoys learning about new cultures and is excited to adapt to host-family routines.",
@@ -598,11 +598,11 @@
       ],
       "place": {
         "en": "David, Chiriqui, Panama",
-        "es": "David, Chiriqui, Panama"
+        "es": "David, Chiriquí, Panamá"
       },
       "summary": {
         "en": "2026 RITE teacher participant from Panama with experience teaching English in primary and secondary school settings.",
-        "es": "Docente participante de RITE 2026 de Panama con experiencia ensenando ingles en primaria y secundaria."
+        "es": "Docente participante de RITE 2026 de Panamá con experiencia enseñando inglés en primaria y secundaria."
       },
       "memories": [],
       "pictures": [],
@@ -802,7 +802,7 @@
       },
       "summary": {
         "en": "RITE coordinator for the Wichita area, coordinating since 2010 according to official Rotary sources; listed in 2024 and 2026 host-family grids and a host-family participant in both years.",
-        "es": "Coordinadora de RITE para el area de Wichita desde 2010 segun fuentes oficiales de Rotary; indicada en las listas de familias anfitrionas de 2024 y 2026, y participante como anfitriona en ambos anos."
+        "es": "Coordinadora de RITE para el área de Wichita desde 2010 según fuentes oficiales de Rotary; indicada en las listas de familias anfitrionas de 2024 y 2026, y participante como anfitriona en ambos años."
       },
       "claimStatus": "verified_official",
       "lastVerified": "2026-07-21",
@@ -814,7 +814,7 @@
           },
           "body": {
             "en": "Future oral history content can document how coordination practices were passed forward after 2010.",
-            "es": "El contenido futuro de historia oral puede documentar como se transmitieron las practicas de coordinacion despues de 2010."
+            "es": "El contenido futuro de historia oral puede documentar cómo se transmitieron las prácticas de coordinación después de 2010."
           }
         }
       ],
@@ -823,7 +823,7 @@
         {
           "text": {
             "en": "Add interview prompts about what changed after the 2023 restart.",
-            "es": "Agregar preguntas de entrevista sobre lo que cambio despues del reinicio de 2023."
+            "es": "Agregar preguntas de entrevista sobre lo que cambió después del reinicio de 2023."
           }
         }
       ],
@@ -866,7 +866,7 @@
       },
       "summary": {
         "en": "Long-term organizer associated with host-family coordination and placement; listed in 2024 and 2026 host-family grids and a host-family participant in 2026.",
-        "es": "Organizadora de largo plazo asociada a la coordinacion y colocacion de familias anfitrionas; indicada en las listas de familias anfitrionas de 2024 y 2026, y participante como anfitriona en 2026."
+        "es": "Organizadora de largo plazo asociada a la coordinación y colocación de familias anfitrionas; indicada en las listas de familias anfitrionas de 2024 y 2026, y participante como anfitriona en 2026."
       },
       "claimStatus": "verified_official",
       "lastVerified": "2026-07-21",
@@ -878,7 +878,7 @@
           },
           "body": {
             "en": "Future profile content can connect hosting memories with the logistics that make teachers feel at home.",
-            "es": "El contenido futuro del perfil puede conectar memorias de hospedaje con la logistica que hace que los docentes se sientan en casa."
+            "es": "El contenido futuro del perfil puede conectar memorias de hospedaje con la logística que hace que los docentes se sientan en casa."
           }
         }
       ],
@@ -887,7 +887,7 @@
         {
           "text": {
             "en": "Invite host families to contribute photos after media permissions are reviewed.",
-            "es": "Invitar a familias anfitrionas a contribuir fotos despues de revisar permisos de medios."
+            "es": "Invitar a familias anfitrionas a contribuir fotos después de revisar permisos de medios."
           }
         }
       ],
@@ -1073,7 +1073,7 @@
       },
       "summary": {
         "en": "A Wichita Spanish teacher and returning RITE participant whose continued work in David helped preserve seminar continuity, strengthen Spanish proficiency, and support teachers after the formal program.",
-        "es": "Docente de espanol de Wichita y participante recurrente de RITE, cuyo trabajo continuo en David ayudo a preservar la continuidad del seminario, fortalecer su dominio del espanol y apoyar a los docentes despues del programa formal."
+        "es": "Docente de español de Wichita y participante recurrente de RITE, cuyo trabajo continuo en David ayudó a preservar la continuidad del seminario, fortalecer su dominio del español y apoyar a los docentes después del programa formal."
       },
       "memories": [],
       "pictures": [],
@@ -1111,7 +1111,7 @@
       },
       "summary": {
         "en": "A Wichita English teacher and fluent Spanish speaker who led seminar work with teachers in David and the Comarca, and whose public reflection emphasized expanding her teaching toolbox and inspiring students and educators beyond her home school.",
-        "es": "Docente de ingles de Wichita y hablante fluida de espanol, que dirigio el trabajo del seminario con docentes de David y la Comarca, y cuya reflexion publica destaco la ampliacion de su repertorio de ensenanza y la inspiracion a estudiantes y educadores mas alla de su escuela."
+        "es": "Docente de inglés de Wichita y hablante fluida de español, que dirigió el trabajo del seminario con docentes de David y la Comarca, y cuya reflexión pública destacó la ampliación de su repertorio de enseñanza y la inspiración a estudiantes y educadores más allá de su escuela."
       },
       "memories": [],
       "pictures": [],

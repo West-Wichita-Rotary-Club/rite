@@ -10,7 +10,7 @@ The original static preview is in `docs/`, for reference.
 - All registration, resource, and API behavior is mocked in local JavaScript.
 - The preview uses local assets only and does not require a backend, database, Azure service, authentication provider, CDN, analytics script, or external API.
 - It is no longer published. The live site is https://rite.makeboldspark.com, built from `src/Rite.Web` and `src/Rite.Api`.
-- Keep `docs/content/`: a new database is filled from those files. After that, content is edited on the site, and changing the files does not change the live site.
+- Keep `docs/content/`: a new database is filled from those files. After that, content is edited on the site. A new version of the files still updates the items that nobody has edited there.
 
 ## Production API and React site
 
