@@ -19,7 +19,8 @@ export const SECTIONS = {
     { to: "/board", key: "board" },
     { to: "/alumni", key: "directory" },
     { to: "/stories", key: "stories" },
-    { to: "/resources", key: "resources" }
+    { to: "/resources", key: "resources" },
+    { to: "/training", key: "training" }
   ]
 };
 

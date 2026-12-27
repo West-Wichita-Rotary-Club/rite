@@ -28,7 +28,7 @@ The preview loads static JSON content from `content/*.json`, so direct `file://`
 - `content/resources.json` / `.schema.json` — curriculum, toolkit, and replication resources. Every entry requires recorded product-owner sign-off before publication, recorded during features 0003 and 0004's resource-review passes.
 - `content/faq.json` / `.schema.json` — general and host-family FAQ entries (`faq-*` and `host-faq-*` ids), sourced from the RITE research package's `faq_draft`.
 - `content/guide.json` / `.schema.json` — the how-to guide on `/guide`, one topic per task and audience.
-- `training/` — slides, handouts and the coordinator handbook for presenting the site. The pictures show made-up people; take them again when a screen changes.
+- `training/` — the coordinator handbook as PDF. The slides and handouts are on the site's Training page, from `src/Rite.Web/public/assets/training/`. The pictures show made-up people; take them again when a screen changes.
 - `content/timeline.json` / `.schema.json` — the verified program history/timeline, replacing the milestones previously hard-coded in `docs/app.js`.
 - `content/impact.json` / `.schema.json` — impact stat-tile figures, each carrying an `asOf` date and a `dimension` (`exchange-teachers`, `benefiting-teachers`, or `program`) so no figure reads as a current live total.
 - `content/program-cycle.json` / `.schema.json` — the annual inbound/outbound exchange cycle behind the "How the Exchange Works" section.
