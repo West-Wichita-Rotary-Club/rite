@@ -129,6 +129,9 @@ pictures in `public/assets/guide` are screenshots with made-up people and have t
 when a screen changes. The editor and coordinator parts are shown only to those roles to keep the
 guide short, not because they are secret.
 
+**2026-12-26: Training page** (`/training`, in the Community section): links to the guide for each
+group, and the slides and handouts to download, from `public/assets/training/`.
+
 ps-009 (2026-11-18) moved registration, sign-in, sign-out, and profile view/edit onto the real
 API: `src/Rite.Api/Accounts/AccountEndpoints.cs` adds a persisted `Account` entity (email +
 password hash, hashed via `Microsoft.AspNetCore.Identity.PasswordHasher<Account>`) and

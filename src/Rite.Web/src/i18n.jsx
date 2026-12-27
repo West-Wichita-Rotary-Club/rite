@@ -26,6 +26,7 @@ const copy = {
       directory: "Alumni",
       schools: "Schools & Clubs",
       resources: "Resources",
+      training: "Training",
       faq: "FAQ",
       impact: "Impact"
     },
@@ -494,6 +495,23 @@ const copy = {
       deleteConfirm: "Delete this message for good?",
       empty: "Nothing here."
     },
+    training: {
+      title: "Training",
+      intro: "Learn to use this site, or show it to others. Everything here is free to download and share.",
+      start: "Start with the guide",
+      groupsTitle: "Choose your group",
+      teacherBody: "Join the message board, share memories and photos, and find classroom resources.",
+      hostBody: "See what hosting involves, offer to host, and share a memory of your guest.",
+      leaderBody: "Show RITE to your club or school, and suggest a teacher or host family.",
+      editorBody: "Improve the site's text and check the Spanish.",
+      coordinatorBody: "Your handbook, with a weekly checklist. To keep a copy, open it and choose Print or save as PDF.",
+      steps: "Read the steps",
+      handout: "Handout (PDF)",
+      presentTitle: "Present RITE",
+      slidesTitle: "Slides for a 15-minute talk",
+      slidesBody: "12 PowerPoint slides in English, with notes on what to say. Print the handouts above to give out after your talk. Each has a page in English and a page in Spanish.",
+      slides: "Download the slides"
+    },
     guide: {
       link: "How to use this site",
       title: "How to use this site",
@@ -535,6 +553,7 @@ const copy = {
       directory: "Exalumnos",
       schools: "Escuelas y clubes",
       resources: "Recursos",
+      training: "Capacitación",
       faq: "Preguntas frecuentes",
       impact: "Impacto"
     },
@@ -1002,6 +1021,23 @@ const copy = {
       delete: "Eliminar",
       deleteConfirm: "¿Eliminar este mensaje para siempre?",
       empty: "No hay nada aquí."
+    },
+    training: {
+      title: "Capacitación",
+      intro: "Aprenda a usar este sitio o preséntelo a otras personas. Puede descargar y compartir todo gratis.",
+      start: "Comience con la guía",
+      groupsTitle: "Elija su grupo",
+      teacherBody: "Participe en el foro de mensajes, comparta memorias y fotos, y encuentre recursos para el aula.",
+      hostBody: "Vea en qué consiste hospedar, ofrézcase como familia anfitriona y comparta una memoria de su huésped.",
+      leaderBody: "Presente RITE a su club o escuela, y proponga a un docente o una familia anfitriona.",
+      editorBody: "Mejore los textos del sitio y revise el español.",
+      coordinatorBody: "Su manual, con una lista semanal. Para guardar una copia, ábralo y elija Imprimir o guardar como PDF.",
+      steps: "Ver los pasos",
+      handout: "Folleto (PDF)",
+      presentTitle: "Presente RITE",
+      slidesTitle: "Diapositivas para una charla de 15 minutos",
+      slidesBody: "12 diapositivas de PowerPoint en inglés, con notas sobre qué decir. Imprima los folletos de arriba para repartirlos después de la charla. Cada uno tiene una página en inglés y otra en español.",
+      slides: "Descargar las diapositivas"
     },
     guide: {
       link: "Cómo usar este sitio",

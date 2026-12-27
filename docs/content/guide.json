@@ -238,8 +238,8 @@
         "es": "Comience en la página de inicio para una introducción de un minuto.\nAbra {nav.about} y elija {nav.impact} para ver las cifras. Cada una muestra la fecha en que se informó.\nElija {nav.history} para la historia desde 1996.\nTermine con {nav.stories}, en {nav.community}, y muestre cómo hacer clic en {labels.register}."
       },
       "tip": {
-        "en": "There is a ready-made slide deck too. Ask a coordinator for it.",
-        "es": "También hay una presentación ya preparada. Pídala a un coordinador."
+        "en": "Slides and handouts are ready to download: open {nav.community} and choose {nav.training}.",
+        "es": "Hay diapositivas y folletos listos para descargar: abra {nav.community} y elija {nav.training}."
       }
     },
     {
