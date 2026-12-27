@@ -7,6 +7,7 @@ using Rite.Api.Board;
 using Rite.Api.Cms;
 using Rite.Api.Community;
 using Rite.Api.Data;
+using Rite.Api.Feedback;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -49,6 +50,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 builder.Services.AddAuthorization();
 builder.Services.AddSignInLimit(builder.Configuration);
 builder.Services.AddBoardLimit(builder.Configuration);
+builder.Services.AddFeedbackLimit(builder.Configuration);
 
 // The keys that protect the session cookie. Under IIS they can otherwise live only
 // in memory, which signs everyone out whenever the app pool restarts.
@@ -131,6 +133,7 @@ builder.Services.AddOpenApi(options =>
 
             Content editing for editors and coordinators is under `/api/cms`. The members' message
             board is under `/api/board`: private to accounts a coordinator let in, never public.
+            Anyone can send feedback to `/api/feedback`; only coordinators can read it.
             """;
         return Task.CompletedTask;
     });
@@ -227,6 +230,7 @@ app.MapReviewEndpoints();
 app.MapCommunityEndpoints();
 app.MapCmsEndpoints();
 app.MapBoardEndpoints();
+app.MapFeedbackEndpoints();
 
 // An unmatched /api/* path (a typo'd surface, say) must keep 404ing rather than
 // silently falling through to the SPA's index.html below — MapFallbackToFile only

@@ -4,9 +4,10 @@ import { api } from "../api.js";
 import { useAccount } from "./AccountContext.jsx";
 
 const CHECK_EVERY_MS = 60_000;
-const NOTHING = { unread: 0, toReview: 0, toLetIn: 0 };
+const NOTHING = { unread: 0, toReview: 0, toLetIn: 0, newFeedback: 0 };
 const BoardContext = createContext({ ...NOTHING, canUse: false, refresh: () => {} });
 
+// Also carries the coordinators' count of new feedback, to ask the server only once.
 // Keeps the unread count current: on every page change, once a minute, and when the
 // person comes back to the tab. A hidden tab doesn't ask.
 export function BoardProvider({ children }) {

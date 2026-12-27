@@ -18,6 +18,7 @@ public sealed class RiteApiFactory : WebApplicationFactory<Program>
         // Every test client shares one address; the limit has its own test
         builder.UseSetting("SignInLimit:Attempts", "100000");
         builder.UseSetting("BoardLimit:Posts", "100000");
+        builder.UseSetting("FeedbackLimit:Messages", "100000");
     }
 
     protected override void Dispose(bool disposing)

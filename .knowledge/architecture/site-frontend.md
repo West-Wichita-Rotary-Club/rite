@@ -112,6 +112,14 @@ The unread count comes from `BoardReads` (the last message read per person and t
 `src/context/BoardContext.jsx`, which asks again on each page change, once a minute, and when the
 tab is looked at again. There are no email alerts: the site cannot send email.
 
+**2026-12-26: feedback form** (`/feedback`, linked from the footer of every page;
+`src/Rite.Api/Feedback/FeedbackEndpoints.cs`). Works without signing in. Messages go to a private
+inbox for coordinators at `/feedback/inbox`, not to GitHub, because this repository is public. The
+"Create GitHub issue" button only opens a filled-in GitHub page, without the sender's email, for a
+coordinator to clean up and submit, so the server needs no GitHub key. The email address is
+optional and nothing links a message to an account. Spam is held back by a limit per visitor and a
+hidden field.
+
 ps-009 (2026-11-18) moved registration, sign-in, sign-out, and profile view/edit onto the real
 API: `src/Rite.Api/Accounts/AccountEndpoints.cs` adds a persisted `Account` entity (email +
 password hash, hashed via `Microsoft.AspNetCore.Identity.PasswordHasher<Account>`) and

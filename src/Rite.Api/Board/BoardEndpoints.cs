@@ -133,7 +133,8 @@ public static class BoardEndpoints
         var toLetIn = !account.IsCoordinator
             ? 0
             : await db.Accounts.CountAsync(a => a.BoardAccess == BoardAccess.Requested && a.IsActive && !a.IsCoordinator);
-        return Results.Ok(new { unread, toReview, toLetIn });
+        var newFeedback = !account.IsCoordinator ? 0 : await db.Feedback.CountAsync(f => f.Status == FeedbackStatus.New);
+        return Results.Ok(new { unread, toReview, toLetIn, newFeedback });
     }
 
     private static async Task<IResult> ReadAllAsync(HttpContext http, RiteDbContext db)
