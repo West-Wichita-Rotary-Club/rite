@@ -215,6 +215,8 @@ MapContentEndpoint(app, "impact", "GetImpact", "Impact metrics", "Get the impact
 MapContentEndpoint(app, "program-cycle", "GetProgramCycle", "Program cycle", "Get the program cycle",
     "Bilingual description of the exchange's yearly program cycle, seeded from " +
     "`docs/content/program-cycle.json`.");
+MapContentEndpoint(app, "guide", "GetGuide", "How-to guide", "Get the how-to guide",
+    "Bilingual instructions for using the site, for each kind of user, seeded from `docs/content/guide.json`.");
 MapContentEndpoint(app, "schools", "GetSchools", "Schools and clubs", "Get the schools and clubs",
     "Bilingual directory of participating schools and Rotary clubs. Unlike the other surfaces, " +
     "this one has no `docs/content/` file of its own — it's mirrored from `docs/js/content.js`'s " +

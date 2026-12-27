@@ -30,6 +30,7 @@
     <Content Include="..\..\docs\content\faq.json" Link="content\faq.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\docs\content\impact.json" Link="content\impact.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\docs\content\program-cycle.json" Link="content\program-cycle.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\docs\content\guide.json" Link="content\guide.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

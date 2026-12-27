@@ -55,6 +55,11 @@ public static partial class ContentSchema
             new("question", "localized", true), new("answer", "localized-long", true),
             new("category", "select", true, ["general", "host"])
         ]),
+        new("guide", "topics",
+        [
+            new("title", "localized", true), new("steps", "localized-long", true), new("tip", "localized-long"),
+            new("audience", "select", true, ["everyone", "teacher", "host", "leader", "editor", "coordinator"])
+        ]),
         new("impact", "metrics",
             [new("label", "localized", true), new("value", "text", true), new("asOf", "localized")]),
         new("program-cycle", "phases",

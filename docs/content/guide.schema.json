@@ -1,0 +1,43 @@
+{
+  "title": "RITE How-To Guide Content",
+  "type": "object",
+  "required": ["modelVersion", "topics"],
+  "properties": {
+    "modelVersion": { "type": "string", "description": "Version date for the content model." },
+    "modelNotes": {
+      "type": "object",
+      "properties": { "en": { "type": "string" }, "es": { "type": "string" } }
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "audience", "title", "steps"],
+        "properties": {
+          "id": { "type": "string" },
+          "audience": {
+            "type": "string",
+            "enum": ["everyone", "teacher", "host", "leader", "editor", "coordinator"]
+          },
+          "title": { "$ref": "#/definitions/localized" },
+          "steps": {
+            "description": "One step per line. {labels.signIn} and the like are replaced by the site's own wording.",
+            "$ref": "#/definitions/localized"
+          },
+          "tip": { "$ref": "#/definitions/localized" },
+          "picture": {
+            "type": "boolean",
+            "description": "There is a picture at src/Rite.Web/public/assets/guide/<id>-<en or es>.png."
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "localized": {
+      "type": "object",
+      "required": ["en", "es"],
+      "properties": { "en": { "type": "string" }, "es": { "type": "string" } }
+    }
+  }
+}

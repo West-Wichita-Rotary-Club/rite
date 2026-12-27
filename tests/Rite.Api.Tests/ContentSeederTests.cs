@@ -10,7 +10,7 @@ public class ContentSeederTests : IDisposable
 {
     private static readonly string[] ExpectedSurfaces =
     [
-        "timeline", "stories", "alumni", "resources", "faq", "impact", "program-cycle", "schools", "site-text"
+        "timeline", "stories", "alumni", "resources", "faq", "impact", "program-cycle", "schools", "site-text", "guide"
     ];
 
     private readonly string _dbPath = Path.Combine(Path.GetTempPath(), $"rite-seeder-tests-{Guid.NewGuid():N}.db");
@@ -42,6 +42,7 @@ public class ContentSeederTests : IDisposable
     [InlineData("faq")]
     [InlineData("impact")]
     [InlineData("program-cycle")]
+    [InlineData("guide")]
     public async Task SeedAsync_stores_the_source_file_verbatim(string surface)
     {
         using var db = CreateContext();

@@ -120,6 +120,14 @@ coordinator to clean up and submit, so the server needs no GitHub key. The email
 optional and nothing links a message to an account. Spam is held back by a limit per visitor and a
 hidden field.
 
+**2026-12-26: how-to guide** (`/guide`, `?for=teacher` and so on; `docs/content/guide.json`). A
+content surface like the others, so it is edited on the site. Its steps name buttons by the id of
+their wording, such as `{labels.signIn}`, and `src/lib/guide.js` fills in the current text, so a
+renamed button is right in the guide too; a test checks that every id exists in both languages. The
+pictures in `public/assets/guide` are screenshots with made-up people and have to be taken again
+when a screen changes. The editor and coordinator parts are shown only to those roles to keep the
+guide short, not because they are secret.
+
 ps-009 (2026-11-18) moved registration, sign-in, sign-out, and profile view/edit onto the real
 API: `src/Rite.Api/Accounts/AccountEndpoints.cs` adds a persisted `Account` entity (email +
 password hash, hashed via `Microsoft.AspNetCore.Identity.PasswordHasher<Account>`) and
