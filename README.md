@@ -50,10 +50,10 @@ The original static preview is in `docs/`, for reference.
 - Production hosting (ps-008): an existing VM, single domain `rite-ict.org` —
   `src/Rite.Api` serves both the API and `src/Rite.Web`'s production build (copied into
   `wwwroot/` at deploy time) from the same origin, so no CORS policy is needed (constitution
-  Principle X). There is no automated push to the VM — the "Build Rite.Api deployment package"
-  GitHub Actions workflow (`workflow_dispatch`) produces a downloadable package, and a person RDPs
-  in and installs it by hand. Full install/redeploy steps: `.knowledge/architecture/deployment.md`.
-- To produce a deployment package locally instead of via that workflow:
+  Principle X). There is no automated push to the VM: the shared scripts in the private `vm-ops`
+  repository build the package on the PC and install it on the VM. Steps:
+  `.knowledge/architecture/deployment.md`.
+- To check a production build locally (not the package the VM installs):
   `./scripts/publish-rite-api.ps1` (or `dotnet publish src/Rite.Api -c Release` plus zipping the
   `bin/Release/net10.0/win-x64/publish/` folder yourself) builds `src/Rite.Web`, copies it into
   `wwwroot/`, and publishes a framework-dependent, IIS-ready package — `rite-api-publish.zip`, next
