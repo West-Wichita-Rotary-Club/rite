@@ -34,7 +34,7 @@ export function Home() {
             </div>
           </div>
           <div className="hero-panel">
-            <img src="/assets/RITE-Hero-Graphic.jpg" alt={t("areasAlt")} />
+            <img src="/assets/RITE-Hero-Graphic.jpg" alt={t("areasAlt")} width="1200" height="675" fetchpriority="high" />
           </div>
         </div>
       </section>

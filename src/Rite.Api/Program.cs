@@ -8,6 +8,7 @@ using Rite.Api.Cms;
 using Rite.Api.Community;
 using Rite.Api.Data;
 using Rite.Api.Feedback;
+using Rite.Api.Seo;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -155,10 +156,10 @@ if (!app.Environment.IsDevelopment())
 
 // src/Rite.Web's production build is copied into wwwroot/ at deploy time (ps-008)
 // and served from this same process/origin, so the SPA's API calls are same-origin
-// — no CORS policy is needed. UseStaticFiles/MapFallbackToFile also give the SPA's
+// — no CORS policy is needed. UseStaticFiles/MapSeoPages also give the SPA's
 // client-side routes (e.g. /schools/:slug) a working deep-link refresh, in-process,
 // with no IIS rewrite rule required.
-app.UseDefaultFiles();
+app.UseSeoHeaders();
 app.UseStaticFiles();
 
 app.UseAuthentication();
@@ -235,7 +236,7 @@ app.MapBoardEndpoints();
 app.MapFeedbackEndpoints();
 
 // An unmatched /api/* path (a typo'd surface, say) must keep 404ing rather than
-// silently falling through to the SPA's index.html below — MapFallbackToFile only
+// silently falling through to the SPA's index.html below — MapSeoPages only
 // catches requests that don't match any endpoint, and without this, a more specific
 // unmatched /api/* request wouldn't match anything either and would also fall
 // through to it once wwwroot/index.html exists (it doesn't yet in tests/CI, which
@@ -245,7 +246,7 @@ app.MapGet("/api/{**catchall}", () => Results.NotFound())
 
 // Must come after every endpoint mapping above: it only matches requests that
 // didn't hit another endpoint, so it can never shadow them.
-app.MapFallbackToFile("index.html");
+app.MapSeoPages();
 
 app.Run();
 return 0;

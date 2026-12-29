@@ -47,6 +47,12 @@ The original static preview is in `docs/`, for reference.
   relative `/api/*` paths, proxied to `http://localhost:5159` in development by
   `vite.config.js` (set `VITE_DEV_PROXY_TARGET` in a local `.env.local` to point it at a
   different API instead, e.g. the live one once deployed).
+- Search engines and link previews: `src/Rite.Api/Seo` adds each public page's title, description,
+  preview picture and English text to the page before the app starts, and serves `/robots.txt` and
+  `/sitemap.xml`. Titles and descriptions are the `seo` wording in `src/Rite.Web/src/copy.json`, and
+  can be changed on the site under "Page text and menus". A new page in `App.jsx` also needs a line
+  in `SeoPages.cs`, or it opens as "404 not found"; a test checks this. Individual alumni profiles,
+  accounts and the message board are kept out of search on purpose.
 - Production hosting (ps-008): an existing VM, single domain `rite-ict.org` —
   `src/Rite.Api` serves both the API and `src/Rite.Web`'s production build (copied into
   `wwwroot/` at deploy time) from the same origin, so no CORS policy is needed (constitution

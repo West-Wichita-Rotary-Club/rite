@@ -39,6 +39,11 @@
     <Content Include="..\..\docs\content\guide.json" Link="content\guide.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- The site's built-in wording, for the page text sent to search engines (Seo/) -->
+    <EmbeddedResource Include="..\Rite.Web\src\copy.json" LogicalName="copy.json" />
+  </ItemGroup>
+
   <!-- ps-008: building the solution (F5, dotnet build, dotnet test's implicit build,
        and dotnet publish) builds src/Rite.Web and copies its dist/ into wwwroot/, so
        the API always serves the real SPA at root — no separate step needed to see the

@@ -38,7 +38,7 @@ public static class ContentSeeder
         }
 
         await AddOrRefreshAsync(db, "schools", SchoolsSeed.ToJson(), edited);
-        // Only wording changed on the site; src/Rite.Web/src/i18n.jsx has the rest
+        // Only wording changed on the site; src/Rite.Web/src/copy.json has the rest
         await AddOrRefreshAsync(db, "site-text", """{"items":[]}""", edited);
 
         await db.SaveChangesAsync(cancellationToken);

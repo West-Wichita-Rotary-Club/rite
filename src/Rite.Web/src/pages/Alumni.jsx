@@ -83,7 +83,8 @@ export function Alumni() {
           {filtered.length === 0 ? (
             <p className="empty-note">{t("labels.noResults")}</p>
           ) : (
-            <div className="card-grid">
+            // Search engines may list this page, but not quote people's details from it
+            <div className="card-grid" data-nosnippet="">
               {filtered.map((profile) => (
                 <article key={profile.id} className="profile-card azure directory-card">
                   <div className="profile-heading">

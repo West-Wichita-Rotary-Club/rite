@@ -2,7 +2,6 @@
    (the West Wichita Rotary design system — constitution Principle VII/VIII).
    Account/claim/memory-composer-only rules from the static preview are
    dropped here since that UI is out of scope for this PS. */
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap');
 
 :root {
   --rotary-gold: #f7a81b;
@@ -56,6 +55,10 @@ a {
 
 .app-shell {
   min-height: 100vh;
+}
+
+html[lang="es"] [data-server-page] {
+  visibility: hidden;
 }
 
 .site-header {

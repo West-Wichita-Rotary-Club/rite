@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { useLanguage } from "../i18n.jsx";
+import { usePageTitle } from "../hooks/usePageTitle.js";
 import { useContent } from "../hooks/useContent.js";
 import { api } from "../api.js";
 import { ContentStatus } from "../components/ContentStatus.jsx";
@@ -10,6 +11,7 @@ export function SchoolProfile() {
   const { t, localize } = useLanguage();
   const { status, data, error } = useContent(api.getSchools);
   const school = data?.schools?.find((s) => schoolSlug(s) === slug);
+  usePageTitle(school && `${school.name} | RITE`);
 
   return (
     <section className="section">

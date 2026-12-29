@@ -53,7 +53,7 @@ framework) that calls ps-006's live API (`src/Rite.Api`) for every non-account c
 history timeline, story archive, alumni directory and profiles, resources, FAQ, schools/clubs,
 and impact metrics. It is the real production frontend per constitution Principle IX, reusing
 this file's design-system tokens (`docs/styles.css`, copied into `src/Rite.Web/src/styles.css`)
-and a trimmed copy of `docs/js/i18n.js`'s bilingual copy dictionary (`src/Rite.Web/src/i18n.jsx`).
+and a trimmed copy of `docs/js/i18n.js`'s bilingual copy dictionary (`src/Rite.Web/src/copy.json`).
 Its own hostname decision and the production API's base URL are recorded in
 `src/Rite.Web/.env.production` and in ps-007's PR description.
 
@@ -86,7 +86,7 @@ of training modules and scheduling tools that don't exist. `docs/content/` remai
 source and must stay even when the preview is no longer published.
 
 **2026-12-26: content is edited on the site, and the database owns it.** `docs/content/*.json` and
-the wording in `src/Rite.Web/src/i18n.jsx` are now only the starting point. When a new version
+the wording in `src/Rite.Web/src/copy.json` are now only the starting point. When a new version
 starts, `ContentSeeder` takes the files' version of every item that nobody has edited on the site,
 adds new items, and leaves alone every item with a published or waiting change. So a correction in
 the files reaches a running site, and never replaces someone's edit. The `/edit` page (`src/pages/ContentEditor.jsx`) covers every content surface plus page
